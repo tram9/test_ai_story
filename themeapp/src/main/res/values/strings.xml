@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Placeholder product name: change here (and values-vi) before release. -->
+    <string name="app_name" translatable="false">ThemeKit</string>
+    <string name="tab_themes">Themes</string>
+    <string name="tab_icons">Icons</string>
+    <string name="tab_widgets">Widgets</string>
+    <string name="tab_wallpapers">Wallpapers</string>
+    <string name="see_all">See all</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+    <string name="load_failed">Couldn\'t load content.\n%1$s</string>
+    <string name="load_more_failed">Couldn\'t load more. Tap to retry</string>
+    <string name="end_of_list">You\'ve reached the end</string>
+    <string name="apply">Apply</string>
+    <string name="apply_coming_soon">Applying arrives in a later milestone</string>
+    <string name="size_label">Size: %1$s</string>
+    <string name="apply_wallpaper_success">Wallpaper set</string>
+    <string name="apply_icon_success">Icon shortcut requested — confirm on your home screen</string>
+    <string name="apply_widget_success">Widget requested — confirm on your home screen</string>
+    <string name="apply_failed">Couldn\'t apply.\n%1$s</string>
+    <string name="widget_small">ThemeKit · Small</string>
+    <string name="widget_medium">ThemeKit · Medium</string>
+    <string name="widget_large">ThemeKit · Large</string>
+    <!-- DIY -->
+    <string name="tab_diy">DIY</string>
+    <string name="diy_title_icon">DIY Icon</string>
+    <string name="diy_desc_icon">Design your own app icons and add them to the home screen</string>
+    <string name="diy_title_widget">DIY Widget</string>
+    <string name="diy_desc_widget">A clock widget with your photo, stickers and text</string>
+    <string name="diy_title_photowall">DIY Photo Wall</string>
+    <string name="diy_desc_photowall">Make a wallpaper from your photo, stickers and text</string>
+    <string name="diy_search_apps">Search apps</string>
+    <string name="diy_icon_hint">Tap an app to design its new icon</string>
+    <string name="diy_icon_add_n">Add %1$d icon(s) to home screen</string>
+    <string name="diy_icon_name">Name</string>
+    <string name="diy_icon_content">Content</string>
+    <string name="diy_content_app">App icon</string>
+    <string name="diy_content_text">Text</string>
+    <string name="diy_content_photo">Photo</string>
+    <string name="diy_icon_shape">Shape</string>
+    <string name="diy_shape_circle">Circle</string>
+    <string name="diy_shape_rounded">Rounded</string>
+    <string name="diy_shape_square">Square</string>
+    <string name="diy_background">Background</string>
+    <string name="diy_text_color">Text color</string>
+    <string name="diy_color">Color</string>
+    <string name="diy_size">Size</string>
+    <string name="diy_save">Save</string>
+    <string name="diy_remove">Remove</string>
+    <string name="diy_ok">OK</string>
+    <string name="diy_cancel">Cancel</string>
+    <string name="diy_add_text">Add text</string>
+    <string name="diy_add_sticker">Add sticker</string>
+    <string name="diy_edit_text">Edit text</string>
+    <string name="diy_delete">Delete</string>
+    <string name="diy_text_placeholder">Your text</string>
+    <string name="diy_selected_hint">Drag to move · pinch to resize and rotate · tap empty space to deselect</string>
+    <string name="diy_clock_color">Clock color</string>
+    <string name="diy_add_widget">Add widget</string>
+    <string name="diy_set_wallpaper">Set as wallpaper</string>
+    <string name="diy_wallpaper_home">Home screen</string>
+    <string name="diy_wallpaper_lock">Lock screen</string>
+    <string name="diy_wallpaper_both">Home and lock screen</string>
+    <string name="diy_photo_failed">Couldn\'t open that photo</string>
+    <string name="diy_widget_style">Style</string>
+    <string name="diy_clock_face">Dial</string>
+    <string name="diy_font">Font</string>
+    <string name="diy_style_time_center">Time centered</string>
+    <string name="diy_style_time_side">Time on the right</string>
+    <string name="diy_style_calendar">Month calendar</string>
+    <string name="diy_style_big_day">Big date</string>
+    <string name="diy_style_analog">Analog clock</string>
+    <string name="diy_face_roman">Roman</string>
+    <string name="diy_face_dots">Dots</string>
+    <string name="diy_face_ticks">Ticks</string>
+    <string name="diy_face_minimal">Minimal</string>
+    <string name="diy_font_default">Default</string>
+    <string name="diy_font_condensed">Narrow</string>
+    <string name="diy_font_time_hint">The font applies to the date; the time uses the system font.</string>
+    <!-- Màn Home theo Figma: chữ tiếng Anh giữ nguyên ở mọi ngôn ngữ. -->
+    <string name="home_title" translatable="false">Themes Pack</string>
+    <string name="home_icons_set" translatable="false">Icons Set</string>
+    <string name="home_diy_icons" translatable="false">DIY Icons</string>
+    <string name="home_widgets" translatable="false">Widgets</string>
+    <string name="home_wallpaper" translatable="false">Wallpaper</string>
+    <string name="home_get_theme" translatable="false">Get Theme</string>
+    <string name="home_profile" translatable="false">Profile</string>
+    <string name="home_search" translatable="false">Search</string>
+    <string name="install_title" translatable="false">Install</string>
+    <string name="applied" translatable="false">Applied</string>
+    <string name="select_all" translatable="false">Select All</string>
+    <string name="install_selected_icons" translatable="false">Apply selected icons</string>
+    <string name="set_as" translatable="false">Set As</string>
+    <string name="home_screen" translatable="false">Home screen</string>
+    <string name="lock_screen" translatable="false">Lock screen</string>
+    <string name="both_screens" translatable="false">Both</string>
+    <string name="choose_widget_size" translatable="false">Choose Size Widget</string>
+    <string name="add_widget" translatable="false">Add Widget</string>
+    <string name="theme_swipe_hint" translatable="false">Swipe left or right to see more themes</string>
+    <string name="install_apply" translatable="false">Apply</string>
+    <string name="wallpaper_set_title" translatable="false">Wallpaper Set!</string>
+    <string name="wallpaper_set_message" translatable="false">Your wallpaper is now applied to your device.</string>
+    <string name="icon_set_title" translatable="false">Icon Set!</string>
+    <string name="icon_set_message" translatable="false">Your app icon is now on your home screen.</string>
+    <string name="widget_added_title" translatable="false">Widget Added!</string>
+    <string name="widget_added_message" translatable="false">Your widget is now on your home screen.</string>
+    <string name="continue_setup" translatable="false">Continue Setup</string>
+    <string name="explore_more_themes" translatable="false">Explore more themes</string>
+    <string name="choose_app" translatable="false">Choose App</string>
+    <string name="icon_sets_title" translatable="false">Icons Set</string>
+    <string name="selected_icons_title" translatable="false">Selected Icons</string>
+    <string name="select_app" translatable="false">Select App</string>
+    <string name="app_name_hint" translatable="false">App name</string>
+    <string name="save_choice" translatable="false">Save</string>
+    <string name="discard_title" translatable="false">Discard Changes?</string>
+    <string name="discard_message" translatable="false">You have unsaved changes. Are you sure you want to leave?</string>
+    <string name="leave" translatable="false">Leave</string>
+    <string name="discard" translatable="false">Discard</string>
+    <string name="widget_list_title" translatable="false">Widget</string>
+    <string name="discover_more" translatable="false">Discover more</string>
+    <string name="top_themes" translatable="false">Top Themes For You</string>
+    <string name="size_small" translatable="false">Small 2x2</string>
+    <string name="size_medium" translatable="false">Medium 4x2</string>
+    <string name="size_large" translatable="false">Large 4x4</string>
+    <string name="set_wallpaper" translatable="false">Set Wallpaper</string>
+    <string name="preview" translatable="false">Preview</string>
+    <string name="processing" translatable="false">Processing...</string>
+    <string name="set_wallpaper_failed" translatable="false">Set up failed. Try again.</string>
+    <string name="diy_continue" translatable="false">Continue</string>
+    <string name="diy_icon_style" translatable="false">Icon Style</string>
+    <string name="diy_icon_color" translatable="false">Icon Color</string>
+    <string name="diy_icon_size" translatable="false">Icon Size</string>
+    <string name="glyph_small" translatable="false">Small</string>
+    <string name="glyph_medium" translatable="false">Medium</string>
+    <string name="glyph_large" translatable="false">Large</string>
+    <string name="add_photo" translatable="false">Add photo</string>
+    <string name="pick_color" translatable="false">Pick a color</string>
+    <string name="choose_icon_color" translatable="false">Choose Icon Color</string>
+    <string name="choose_background_color" translatable="false">Choose Background Color</string>
+    <string name="cancel" translatable="false">Cancel</string>
+    <string name="stop" translatable="false">Stop</string>
+</resources>

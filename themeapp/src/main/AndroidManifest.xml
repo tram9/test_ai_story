@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Milestone 1 only needs network (Coil/CDN thumbnails, real API from Milestone 3).
+         Other permissions are added in the milestone that needs them. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Apply wallpaper: WallpaperManager.setBitmap (normal permission, no runtime prompt). -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <!-- Apply icon on Android 7.x: ShortcutManagerCompat falls back to the legacy install-shortcut broadcast. -->
+    <uses-permission
+        android:name="com.android.launcher.permission.INSTALL_SHORTCUT"
+        android:maxSdkVersion="25" />
+
+    <!-- Mở danh sách báo thức khi bấm widget đồng hồ. -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
+    <!-- Android 11+: cho phép liệt kê các app có launcher icon để áp icon theme. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Bấm vào widget: kiểm tra máy có ứng dụng đồng hồ / lịch không. -->
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_CALENDAR" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".ThemeKitApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ThemeKit">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".widget.ThemeWidgetProvider"
+            android:label="@string/widget_small"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_theme_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.ThemeWidgetMediumProvider"
+            android:label="@string/widget_medium"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_theme_medium_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.ThemeWidgetLargeProvider"
+            android:label="@string/widget_large"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_theme_large_info" />
+        </receiver>
+        <!-- Launcher gọi về khi đã thêm widget / shortcut (PendingIntent tường minh của app). -->
+        <receiver android:name=".widget.WidgetPinCallbackReceiver" android:exported="false" />
+        <!-- Vẽ lại lưới lịch khi sang ngày, đổi giờ / múi giờ / ngôn ngữ. -->
+        <receiver android:name=".widget.CalendarRefreshReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".data.apply.IconPinCallbackReceiver" android:exported="false" />
+    </application>
+</manifest>

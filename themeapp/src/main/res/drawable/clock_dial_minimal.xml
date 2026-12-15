@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Viewport 200x200, tâm (100,100). Nét trắng để tô màu bằng tint. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <path
+        android:pathData="M38.00,100.00a62,62 0 1,0 124,0a62,62 0 1,0 -124,0"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M95.00,22.00a5,5 0 1,0 10,0a5,5 0 1,0 -10,0"
+        android:fillColor="#FFFFFF" />
+</vector>

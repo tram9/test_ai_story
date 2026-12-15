@@ -14,8 +14,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.test.data.TRANSLATE_LANGUAGES
+import com.example.test.ui.vedic.VedicApp
 
-private val TABS = listOf("Truyện ngắn", "Nhiều chương")
+private val TABS = listOf("Truyện ngắn", "Nhiều chương", "VedicDream API")
 
 @Composable
 fun HomeScreen(modifier: Modifier = Modifier) {
@@ -35,7 +36,8 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         )
         when (tab) {
             0 -> StoryGenScreen(language)
-            else -> NovelScreen(language)
+            1 -> NovelScreen(language)
+            else -> VedicApp()
         }
     }
 }

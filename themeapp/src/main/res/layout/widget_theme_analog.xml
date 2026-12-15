@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget đồng hồ kim, dùng chung cho mọi cỡ. Mặt số được gắn lúc chạy theo kiểu của mẫu. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_photo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/widget_gradient"
+        android:importantForAccessibility="no"
+        android:contentDescription="@null" />
+
+    <FrameLayout
+        android:id="@+id/widget_clock_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="8dp" />
+</FrameLayout>

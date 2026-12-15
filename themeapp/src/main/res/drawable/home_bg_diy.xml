@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chuyển từ SVG xuất ở Figma (màn Home). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="74.1dp"
+    android:height="52dp"
+    android:viewportWidth="74.1023"
+    android:viewportHeight="52">
+    <path
+        android:pathData="M4.24831 14.2124C5.15827 6.11857 12.0033 0 20.1481 0H58.1004C67.6449 0 75.0665 8.30282 74.0002 17.7876L70.1538 52H0L4.24831 14.2124Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="37.6696" android:startY="0" android:endX="37.6696" android:endY="52">
+                <item android:offset="0" android:color="#BFE2B5FF" />
+                <item android:offset="1" android:color="#0DE2B5FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
