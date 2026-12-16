@@ -218,8 +218,71 @@ Thông tin nào không có thì bỏ đi. Mọi response dùng chung khung `{ "c
 - [ ] Bỏ phần đoán tên trường và các đường dẫn dự phòng trong `KikaContentDataSource`.
 - [ ] Xử lý trạng thái loading, lỗi và dữ liệu trống.
 
-## 5. Nhật ký thay đổi
+## 5. Phụ lục cho Backend: nguồn Kika (backend giữ, client không biết)
+
+Áp dụng nếu chốt proxy Kika. **Toàn bộ phần này chỉ nằm ở backend.** Client chỉ gọi API ở mục 2 và không giữ link Kika, khóa hay chữ ký nào.
+
+### 5.1. Địa chỉ gốc
+
+`https://backend-wallpaper.kika-backend.com`
+
+### 5.2. Ánh xạ API của ta sang Kika
+
+| API của ta | `type` | Đường dẫn Kika (GET) |
+| --- | --- | --- |
+| `list_content_page` | theme | `/v1/api/pack/page/theme_new` |
+| | icon | `/v1/api/icon/page/icon_new` |
+| | widget | `/v1/api/widget/page/new/widget_new` |
+| | wallpaper | `/v1/api/pack/page/control_center_new` |
+| `list_content_category` | theme | `/v1/api/pack/category/{key}/resources` |
+| | icon | thử lần lượt, lấy đường đầu tiên có mục: `/v1/api/icon/category/{key}/resources`, `/v1/api/icon/resource/{key}`, `/v1/api/pack/category/{key}/resources` |
+| | widget | thử lần lượt: `/v1/api/widget/category/{key}/resources`, `/v1/api/widget/{key}/resource`, `/v1/api/pack/category/{key}/resources` |
+| | wallpaper | thử lần lượt: `/v1/api/wallpaper/category/{key}/resources`, `/v1/api/pack/category/{key}/resources` |
+| `get_content_resource` | icon | `/v1/api/icon/resource/{key}` |
+| | widget | `/v1/api/widget/{key}/resource` |
+| | theme, wallpaper | `/v1/api/pack/resource/{key}` |
+
+Ghi chú: app hiện chưa biết chắc đường nào đúng cho `list_content_category`, nên thử nhiều đường. Backend nên thử một lần, chốt đường đúng cho từng `type` rồi dùng cố định. Khi gọi `list_content_category` với widget hoặc wallpaper, app đang xin 60 mục (loại khác 20). Với `get_content_resource`, app gọi `offset=0`, `fetch_size=20`.
+
+### 5.3. Tham số và header gắn vào mọi request tới Kika
+
+Query: `offset`, `fetch_size`, `sign`, `obid`, `duid`, `appKey`, `nation`, `androidVersion`, `language`, `manufacturer`, `appVersion`, `channel`, `packageName`, `isDebug=false`.
+Lưu ý: Kika dùng tên `language` (không phải `lang`) và `appKey` (viết hoa chữ K).
+
+Header: `Accept: application/json`, `User-Agent: {CHANNEL}/{APP_VERSION} ({DUID_RAW}/{APP_KEY}) Country/US Language/en System/android Version/{ANDROID_VERSION} Screen/420`.
+
+Cách tính: `sign = MD5("app_key" + APP_KEY + "app_version" + APP_VERSION + "duid" + DUID_RAW)`, `duid = MD5(DUID_RAW)`. `sign` không đổi theo endpoint hay offset, nên tính một lần.
+
+### 5.4. Thông tin xác thực (backend lưu thành biến môi trường)
+
+| Biến môi trường | Ý nghĩa |
+| --- | --- |
+| `KIKA_BASE_URL` | Địa chỉ gốc ở 5.1 |
+| `KIKA_APP_KEY` | Khóa ứng dụng |
+| `KIKA_APP_VERSION` | Phiên bản app giả lập |
+| `KIKA_DUID_RAW` | Mã thiết bị gốc |
+| `KIKA_OBID` | Mã obid |
+| `KIKA_CHANNEL` | Kênh / package name |
+| `KIKA_ANDROID_VERSION`, `KIKA_MANUFACTURER` | Thông tin máy giả lập |
+
+Giá trị hiện đang nằm trong `themeapp/src/main/java/com/example/themekit/data/remote/kika/KikaConfig.kt` (nhánh `themepack`). **Không ghi giá trị vào tài liệu hoặc repo mới.** Dev App gửi riêng cho Backend, Backend lưu trong biến môi trường hoặc secret manager. Sau khi backend chạy, Dev App xóa `KikaConfig.kt` khỏi app.
+
+### 5.5. Cấu trúc response Kika để Backend chuẩn hóa
+
+- **Lỗi:** `errCode` (chuỗi) + `errMessage`, hoặc `errorCode` (số, khác 0) + `errorMsg`.
+- **Danh sách:** `data` là mảng nhóm, hoặc object bọc mảng nhóm/mục. Mảng mục có thể tên `items`, `resourceList`, `resources`, `list`, `contentList`, `packList`. Tên nhóm: `localeLanguageTitle` hoặc `title`; mã nhóm: `key`.
+- **Mục:** `key`, `title`, ảnh xem trước lấy từ `thumbUrl`, hoặc `thumbnail`, `previewUrl`, `preview`, `imageUrl`, `coverUrl`, `iconUrl`, `url` (theo thứ tự ưu tiên).
+- **Chi tiết:** dữ liệu nằm ở `data.item` (hoặc `data`).
+- **Hình nền:** `wallContent.imageUrl` là ảnh nền tĩnh sạch (jpg 1080x2160), ưu tiên hơn `content.imageUrl` (có thể là GIF hoặc ảnh có họa tiết).
+- **Icon:** `iconContent.iconConfigs[]` gồm `url`, `target` (mã gói app), `title`.
+- **Widget:** `widgetContent.widgetConfigs[]` gồm `bgS`/`bgM`/`bgL` (ảnh nền sạch theo cỡ, đôi khi tên `bg_s`/`bg_m`/`bg_l`), `textColor`, `type` (chuỗi số), `widgetLayout` (chuỗi số), `font`, `dailyQuote`.
+- **Tài nguyên tải về:** `resourceUrl`, hoặc `url`, `zipUrl`, `downloadUrl` (theo thứ tự ưu tiên).
+
+Phần này được suy ra từ code client, chưa đối chiếu với response thật. Backend kiểm tra lại khi gọi thử.
+
+## 6. Nhật ký thay đổi
 
 | Ngày | Người sửa | Nội dung |
 | --- | --- | --- |
 | 16/12/2026 | Dev App | Tạo order lần đầu: gộp Theme, Icon, Wallpaper, Widget thành một bộ API dùng tham số `type`. |
+| 16/12/2026 | Dev App | Thêm phụ lục mục 5: ánh xạ sang API Kika, tham số, cấu trúc response; backend giữ khóa, client chỉ gọi. |
