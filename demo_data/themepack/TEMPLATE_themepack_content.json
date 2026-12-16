@@ -1,0 +1,80 @@
+{
+  "categories": [
+    {
+      "id": "<chữ thường, không dấu, nối bằng dấu gạch ngang, duy nhất trong cùng type. Vd: minimal>",
+      "type": "<Một trong: theme | icon | wallpaper | widget>",
+      "title": { "en": "<Tên nhóm tiếng Anh, bắt buộc>", "vi": "<Tên nhóm tiếng Việt, tùy chọn>" },
+      "order": 1
+    }
+  ],
+
+  "wallpapers": [
+    {
+      "id": "<duy nhất, không đổi về sau. Vd: sunset-beach>",
+      "title": { "en": "<Tên, bắt buộc>", "vi": "<tùy chọn>" },
+      "category": "<id nhóm có type = wallpaper>",
+      "file": "<Tên file ảnh gửi kèm. Vd: sunset-beach.jpg>",
+      "tags": ["<tag không dấu, chữ thường>"],
+      "status": "<draft | published>",
+      "license": { "confirmed": false, "source": "<figma | tự thiết kế | mua | miễn phí>", "note": "<giấy phép, tác giả, link mua nếu có>" },
+      "source": { "figma": "<link Figma có node-id, nếu thiết kế từ Figma>" }
+    }
+  ],
+
+  "icon_sets": [
+    {
+      "id": "<duy nhất. Vd: neon-pack>",
+      "title": { "en": "<Tên bộ icon>", "vi": "<tùy chọn>" },
+      "category": "<id nhóm có type = icon>",
+      "icons": [
+        {
+          "title": "<Tên icon. Vd: Chrome>",
+          "target": "<Mã gói app đích. Vd: com.android.chrome>",
+          "file": "<Tên file icon gửi kèm. Vd: chrome.png>"
+        }
+      ],
+      "tags": [],
+      "status": "<draft | published>",
+      "license": { "confirmed": false, "source": "", "note": "" },
+      "source": { "figma": "" }
+    }
+  ],
+
+  "widgets": [
+    {
+      "id": "<duy nhất. Vd: clock-roman-gold>",
+      "title": { "en": "<Tên mẫu>", "vi": "<tùy chọn>" },
+      "category": "<id nhóm có type = widget>",
+      "kind": "<Một trong: clock_analog | clock_digital | calendar | photo>",
+      "layout": "<Tên kiểu bố cục theo kind, xem bảng trong HUONG_DAN. Bỏ trống = kiểu mặc định>",
+      "font": "<Một trong: default | righteous | dm serif display | quicksand | bebas>",
+      "textColor": "<Màu chữ dạng #RRGGBB. Vd: #FFFFFF>",
+      "background": {
+        "small": "<Tên file ảnh nền cỡ 2x2 (1:1). Bỏ trống nếu không có>",
+        "medium": "<Tên file ảnh nền cỡ 4x2 (khoảng 2.1:1). Bỏ trống nếu không có>",
+        "large": "<Tên file ảnh nền cỡ 4x4 (1:1). Bỏ trống nếu không có>"
+      },
+      "quote": "<Chỉ dùng khi kind = photo và là mẫu Daily Quote. Bỏ nếu không có>",
+      "tags": [],
+      "status": "<draft | published>",
+      "license": { "confirmed": false, "source": "", "note": "" },
+      "source": { "figma": "" }
+    }
+  ],
+
+  "themes": [
+    {
+      "id": "<duy nhất. Vd: midnight-neon>",
+      "title": { "en": "<Tên theme>", "vi": "<tùy chọn>" },
+      "category": "<id nhóm có type = theme>",
+      "preview": "<Tên file ảnh xem trước 9:16 gửi kèm>",
+      "wallpaper": "<id của một mục trong wallpapers, hoặc bỏ nếu theme không có hình nền>",
+      "icon_set": "<id của một mục trong icon_sets, hoặc bỏ nếu theme không có icon>",
+      "widgets": ["<id của các mục trong widgets, 0-5 mẫu>"],
+      "tags": [],
+      "status": "<draft | published>",
+      "license": { "confirmed": false, "source": "", "note": "" },
+      "source": { "figma": "" }
+    }
+  ]
+}
