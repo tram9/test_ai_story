@@ -2,16 +2,13 @@ package com.example.themekit.data.apply
 
 import android.util.Log
 import com.example.themekit.data.model.ResourceDetail
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Áp dụng cả một THEME như app mẫu: đặt hình nền, ghim bộ icon, và thêm widget (nếu có).
  * Kết quả tính theo bước hình nền (bước chắc chắn làm được); icon/widget là best-effort,
  * launcher sẽ hỏi xác nhận cho từng shortcut/widget.
  */
-@Singleton
-class ThemeApplier @Inject constructor(
+class ThemeApplier(
     private val wallpaper: WallpaperApplier,
     private val icon: IconShortcutApplier,
     private val widget: WidgetApplier,

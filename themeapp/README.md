@@ -9,7 +9,8 @@ Module Android `:themeapp` nằm trong project Gradle này, tách hẳn khỏi m
 |---|---|
 | Ngôn ngữ / UI | Kotlin, Jetpack Compose (Material 3) |
 | Kiến trúc | MVVM: Repository → ViewModel (StateFlow) → Compose |
-| DI | Hilt (KSP) |
+| DI | Koin |
+| Mạng | Ktor client (engine OkHttp) |
 | Navigation | Navigation Compose, route type-safe (`@Serializable`) |
 | Ảnh | Coil 3 |
 | SDK | min 24, target 35, compile 37 |
@@ -35,7 +36,7 @@ com.example.themekit
 │   ├── remote/ContentDataSource.kt     interface = 3 endpoint page / category / resource
 │   ├── remote/mock/MockContentDataSource.kt
 │   └── repository/                     ContentRepository, LocaleProvider (lang + nation)
-├── di/DataModule.kt                    bind ContentDataSource → Mock (M3 đổi sang Retrofit)
+├── di/AppModule.kt                     khai báo Koin; chọn ContentDataSource (Kika hoặc Mock)
 └── ui
     ├── navigation/                     Routes.kt, ThemeKitNavHost.kt (bottom bar 4 tab)
     ├── browse/                         danh sách nhóm theo type, phân trang offset + fetch_size
@@ -55,7 +56,7 @@ Luồng dữ liệu đúng như API thật sẽ có: `page` → lấy `key` → 
 
 **File sửa ở project gốc:**
 - `settings.gradle.kts` — `include(":themeapp")`
-- `build.gradle.kts` — khai báo plugin serialization / KSP / Hilt (`apply false`)
+- `build.gradle.kts` — khai báo plugin serialization (`apply false`)
 - `gradle/libs.versions.toml` — thêm version + library cho themeapp (chỉ thêm, không đổi dòng cũ).
   Coil ghim ở 3.4.0 vì 3.5+ kéo Kotlin stdlib 2.4/2.5, trong khi project đang dùng Kotlin 2.2.10.
 

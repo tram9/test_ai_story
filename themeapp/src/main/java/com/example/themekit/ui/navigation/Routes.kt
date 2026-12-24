@@ -21,6 +21,10 @@ import kotlinx.serialization.Serializable
 @Serializable data object WallpapersRoute
 @Serializable data object DiyRoute
 
+/** Màn "Mine" (cài đặt), mở từ icon người ở Home. */
+@Serializable data object MineRoute
+@Serializable data object MyThemeRoute
+
 // Màn con của tab DIY
 @Serializable data object DiyIconRoute
 @Serializable data object DiyWidgetRoute
@@ -41,13 +45,25 @@ import kotlinx.serialization.Serializable
     val startUrl: String = "",
 )
 
+/** Danh sách nhạc chuông và màn Now playing của một bài. */
+@Serializable data object RingtonesRoute
+@Serializable data class RingtonePlayerRoute(val id: String)
+
 /** Chọn cỡ cho một mẫu widget. */
 @Serializable data class WidgetSizeRoute(val key: String)
 
 /** `type` is [ContentType.path]. */
 @Serializable data class CategoryRoute(val type: String, val key: String, val title: String)
 @Serializable data class DetailRoute(val type: String, val key: String, val thumb: String = "")
-@Serializable data class ApplyRoute(val type: String, val key: String, val thumb: String = "")
+@Serializable data class ApplyRoute(
+    val type: String,
+    val key: String,
+    val thumb: String = "",
+    /** Mở từ My Theme: thêm tab xem trước cả theme. */
+    val fromMyTheme: Boolean = false,
+    /** Tên tab của màn Install cần mở sẵn; rỗng = tab đầu. */
+    val tab: String = "",
+)
 
 enum class TopLevelTab(
     val route: Any,

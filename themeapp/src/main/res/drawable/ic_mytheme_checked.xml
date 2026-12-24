@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chuyển từ SVG xuất ở Figma (My Theme). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="16dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+    <path
+        android:pathData="M8.0,0a8.0,8.0 0 1,0 0,16.0a8.0,8.0 0 1,0 0,-16.0z"
+        android:fillColor="#FFFF4DC4" />
+    <path
+        android:pathData="M5 8L7 10L11 6"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

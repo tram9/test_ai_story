@@ -6,14 +6,12 @@ import com.example.themekit.data.model.ContentGroup
 import com.example.themekit.data.model.ContentItem
 import com.example.themekit.data.model.ContentType
 import com.example.themekit.data.repository.ContentRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
 data class WallpaperListState(
@@ -28,8 +26,7 @@ data class WallpaperListState(
     val categoryKey: String? get() = tabs.getOrNull(selected)?.items?.first()?.key
 }
 
-@HiltViewModel
-class WallpaperListViewModel @Inject constructor(
+class WallpaperListViewModel(
     private val repository: ContentRepository,
 ) : ViewModel() {
 

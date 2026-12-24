@@ -140,4 +140,57 @@
     <string name="choose_background_color" translatable="false">Choose Background Color</string>
     <string name="cancel" translatable="false">Cancel</string>
     <string name="stop" translatable="false">Stop</string>
+    <!-- Mine -->
+    <string name="mine_title">Mine</string>
+    <string name="mine_my_theme">My Theme</string>
+    <string name="mine_language">Language</string>
+    <string name="mine_rate">Rate app</string>
+    <string name="mine_privacy">Privacy Policy</string>
+    <string name="mine_version">App version</string>
+    <string name="mine_version_value">Version %1$s</string>
+
+    <!-- My Theme -->
+    <string name="my_theme_tab_themes">Themes</string>
+    <string name="my_theme_tab_icons">Icons</string>
+    <string name="my_theme_tab_widget">Widget</string>
+    <string name="my_theme_tab_wallpaper">Wallpaper</string>
+    <string name="my_theme_used">Used</string>
+    <string name="my_theme_add_new">Add new</string>
+    <string name="my_theme_empty_themes_title">No Themes Yet</string>
+    <string name="my_theme_empty_themes">Create your own theme to personalize your screen.</string>
+    <string name="my_theme_empty_icons_title">No Icons Yet.</string>
+    <string name="my_theme_empty_icons">Customize your app icons with your favorite style.</string>
+    <string name="my_theme_empty_widgets_title">No Widgets Yet</string>
+    <string name="my_theme_empty_widgets">Add widgets to make your home screen unique.</string>
+    <string name="my_theme_empty_wallpaper_title">No Wallpaper Yet</string>
+    <string name="my_theme_empty_wallpaper">Find your favorite and make it yours!</string>
+    <string name="my_theme_delete">Delete</string>
+    <string name="my_theme_delete_message">Are you sure you want to delete it?</string>
+    <string name="my_theme_cancel">Cancel</string>
+
+    <!-- Ringtone -->
+    <string name="home_ringtones" translatable="false">Ringtones</string>
+    <string name="ringtones" translatable="false">Ringtones</string>
+    <string name="ringtones_subtitle" translatable="false">Divine sounds for your everyday.</string>
+    <string name="search_ringtones" translatable="false">Search ringtones</string>
+    <string name="ringtone_all" translatable="false">All</string>
+    <string name="editors_pick" translatable="false">EDITOR\'S PICK · %1$d SEC OF STILLNESS</string>
+    <string name="popular_sounds" translatable="false">Popular sounds</string>
+    <string name="now_playing" translatable="false">Now playing</string>
+    <string name="ringtone_artist" translatable="false">Theme Pack Originals</string>
+    <string name="play" translatable="false">Play</string>
+    <string name="pause" translatable="false">Pause</string>
+    <string name="next" translatable="false">Next</string>
+    <string name="previous" translatable="false">Previous</string>
+    <string name="set_as_ringtone" translatable="false">Set as Ringtone</string>
+    <string name="set_as_ringtone_option" translatable="false">Set as ringtone</string>
+    <string name="set_as_notification" translatable="false">Set notification tone</string>
+    <string name="set_as_contact" translatable="false">Set as contact</string>
+    <string name="ringtone_set_ringtone_ok" translatable="false">Ringtone set!</string>
+    <string name="ringtone_set_notification_ok" translatable="false">Notification tone set!</string>
+    <string name="ringtone_set_contact_ok" translatable="false">Contact ringtone set!</string>
+    <string name="ringtone_set_failed" translatable="false">Could not set the sound. Please try again.</string>
+    <string name="ringtone_need_write_settings" translatable="false">Please allow "Modify system settings" for this app to change your ringtone.</string>
+    <string name="ringtone_need_contacts" translatable="false">Contacts permission is needed to set a ringtone for a contact.</string>
+    <string name="ringtone_need_storage" translatable="false">Storage permission is needed to save the ringtone.</string>
 </resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Milestone 1 only needs network (Coil/CDN thumbnails, real API from Milestone 3).
          Other permissions are added in the milestone that needs them. -->
@@ -13,6 +14,15 @@
 
     <!-- Mở danh sách báo thức khi bấm widget đồng hồ. -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
+    <!-- Ringtone: đặt chuông / âm báo mặc định (quyền đặc biệt, người dùng bật tay trong Settings). -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <!-- Ringtone: đặt chuông riêng cho một liên hệ (xin lúc chạy, chỉ khi chọn "Set as contact"). -->
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <!-- Android 7-9: ghi file vào thư mục Ringtones công cộng. Từ Android 10 dùng MediaStore nên không cần. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
 
     <!-- Android 11+: cho phép liệt kê các app có launcher icon để áp icon theme. -->
     <queries>
@@ -36,6 +46,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.ThemeKit">
         <activity

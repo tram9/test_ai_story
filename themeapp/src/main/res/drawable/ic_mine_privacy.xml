@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chuyển từ SVG xuất ở Figma (màn Mine). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16.8dp"
+    android:height="16.8dp"
+    android:viewportWidth="16.8"
+    android:viewportHeight="16.8">
+    <path
+        android:pathData="M7.343 1.561L3.85 2.877C3.045 3.178 2.387 4.13 2.387 4.984V10.185C2.387 11.011 2.933 12.096 3.598 12.593L6.608 14.84C7.595 15.582 9.219 15.582 10.206 14.84L13.216 12.593C13.881 12.096 14.427 11.011 14.427 10.185V4.984C14.427 4.123 13.769 3.171 12.964 2.87L9.471 1.561C8.876 1.344 7.924 1.344 7.343 1.561Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M9.8 7.35C9.8 8.1232 9.1732 8.75 8.4 8.75C7.6268 8.75 7 8.1232 7 7.35C7 6.5768 7.6268 5.95 8.4 5.95C9.1732 5.95 9.8 6.5768 9.8 7.35Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10" />
+    <path
+        android:pathData="M8.4 8.75V10.85"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10" />
+</vector>

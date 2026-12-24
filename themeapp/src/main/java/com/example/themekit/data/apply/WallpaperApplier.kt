@@ -5,17 +5,13 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
 import com.example.themekit.data.model.ResourceDetail
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** Đặt ảnh của [ResourceDetail] làm hình nền màn hình chính và/hoặc màn hình khóa. */
-@Singleton
-class WallpaperApplier @Inject constructor(
-    @ApplicationContext private val context: Context,
+class WallpaperApplier(
+    private val context: Context,
     private val downloader: ImageDownloader,
 ) : ContentApplier {
 

@@ -29,7 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.example.themekit.R
@@ -44,7 +44,7 @@ import com.example.themekit.ui.home.HomeColors
 fun WallpaperListScreen(
     onBack: () -> Unit,
     onOpenWallpaper: (categoryKey: String, wallpaper: ContentItem) -> Unit,
-    viewModel: WallpaperListViewModel = hiltViewModel(),
+    viewModel: WallpaperListViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 

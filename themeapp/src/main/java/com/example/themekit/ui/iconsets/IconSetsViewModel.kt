@@ -6,14 +6,12 @@ import com.example.themekit.data.model.ContentGroup
 import com.example.themekit.data.model.ContentItem
 import com.example.themekit.data.model.ContentType
 import com.example.themekit.data.repository.ContentRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
 data class IconSetsUiState(
@@ -25,8 +23,7 @@ data class IconSetsUiState(
     val error: String? = null,
 )
 
-@HiltViewModel
-class IconSetsViewModel @Inject constructor(
+class IconSetsViewModel(
     private val repository: ContentRepository,
 ) : ViewModel() {
 

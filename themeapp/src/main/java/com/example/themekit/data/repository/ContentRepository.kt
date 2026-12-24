@@ -6,15 +6,12 @@ import com.example.themekit.data.model.ContentType
 import com.example.themekit.data.model.ResourceDetail
 import com.example.themekit.data.model.requireData
 import com.example.themekit.data.remote.ContentDataSource
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Single entry point for content. Milestone 3 adds a Room cache here (network-first,
  * fall back to cache when offline); callers will not change.
  */
-@Singleton
-class ContentRepository @Inject constructor(
+class ContentRepository(
     private val source: ContentDataSource,
     private val locale: LocaleProvider,
 ) {

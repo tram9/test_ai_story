@@ -55,7 +55,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -78,12 +78,12 @@ import com.example.themekit.ui.home.HomeText
 import com.example.themekit.widget.WidgetSize
 import kotlinx.coroutines.delay
 
-/** Màn "Install" theo thiết kế: 3 tab hình nền, icon, widget. */
+/** Màn "Install" theo thiết kế: tab hình nền, icon, widget (mở từ My Theme có thêm tab cả theme). */
 @Composable
 fun ApplyThemeScreen(
     onBack: () -> Unit,
     onExploreThemes: () -> Unit,
-    viewModel: ApplyThemeViewModel = hiltViewModel(),
+    viewModel: ApplyThemeViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var showSetAs by remember { mutableStateOf(false) }
@@ -132,7 +132,8 @@ fun ApplyThemeScreen(
                     TextButton(onClick = viewModel::load) { Text(stringResource(R.string.retry)) }
                 }
                 else -> when (state.tab) {
-                    InstallTab.WALLPAPERS -> WallpaperTab(detail)
+                    InstallTab.THEMES -> PreviewTab(state.themePreview)
+                    InstallTab.WALLPAPERS -> PreviewTab(detail.bestImageUrl())
                     InstallTab.ICONS -> IconsTab(
                         state,
                         onToggle = { row ->
@@ -155,7 +156,8 @@ fun ApplyThemeScreen(
         if (!state.loading && state.error == null) {
             val bottom = Modifier.padding(16.dp)
             when (state.tab) {
-                InstallTab.WALLPAPERS -> GradientButton(
+                // Ở tab Themes, Apply đặt hình nền của theme rồi "Continue Setup" sang icon, widget.
+                InstallTab.THEMES, InstallTab.WALLPAPERS -> GradientButton(
                     stringResource(R.string.install_apply),
                     { showSetAs = true },
                     bottom,
@@ -266,10 +268,10 @@ private fun TabChips(tabs: List<InstallTab>, selected: InstallTab, onSelect: (In
 }
 
 @Composable
-private fun WallpaperTab(detail: ResourceDetail) {
+private fun PreviewTab(url: String?) {
     Box(Modifier.fillMaxSize().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
         AsyncImage(
-            model = detail.bestImageUrl(),
+            model = url,
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier

@@ -8,13 +8,11 @@ import com.example.themekit.data.model.CategoryResources
 import com.example.themekit.data.model.ContentType
 import com.example.themekit.data.repository.ContentRepository
 import com.example.themekit.ui.navigation.CategoryRoute
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 sealed interface CategoryUiState {
     data object Loading : CategoryUiState
@@ -22,8 +20,7 @@ sealed interface CategoryUiState {
     data class Success(val category: CategoryResources) : CategoryUiState
 }
 
-@HiltViewModel
-class CategoryViewModel @Inject constructor(
+class CategoryViewModel(
     savedStateHandle: SavedStateHandle,
     private val repository: ContentRepository,
 ) : ViewModel() {

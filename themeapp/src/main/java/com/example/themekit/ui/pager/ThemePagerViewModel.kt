@@ -8,13 +8,11 @@ import com.example.themekit.data.model.ContentItem
 import com.example.themekit.data.model.ContentType
 import com.example.themekit.data.repository.ContentRepository
 import com.example.themekit.ui.navigation.ThemePagerRoute
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class ThemePagerState(
     val title: String,
@@ -24,8 +22,7 @@ data class ThemePagerState(
     val startIndex: Int = 0,
 )
 
-@HiltViewModel
-class ThemePagerViewModel @Inject constructor(
+class ThemePagerViewModel(
     savedStateHandle: SavedStateHandle,
     private val repository: ContentRepository,
 ) : ViewModel() {

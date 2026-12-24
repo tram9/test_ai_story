@@ -38,7 +38,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.themekit.R
 import com.example.themekit.data.model.ContentItem
@@ -55,15 +55,17 @@ fun HomeScreen(
     onOpenDiy: () -> Unit,
     onOpenWidgets: () -> Unit,
     onOpenWallpapers: () -> Unit,
+    onOpenMine: () -> Unit,
+    onOpenRingtones: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = hiltViewModel(),
+    viewModel: HomeViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
 
     Column(modifier.fillMaxSize().background(Color.White)) {
-        Header()
+        Header(onOpenMine)
         LazyColumn(
             state = listState,
             contentPadding = PaddingValues(top = 16.dp, bottom = 16.dp),
@@ -85,6 +87,7 @@ fun HomeScreen(
                     Shortcut(R.string.home_diy_icons, R.drawable.home_cat_diy, R.drawable.home_bg_diy, onOpenDiy, item)
                     Shortcut(R.string.home_widgets, R.drawable.home_cat_widgets, R.drawable.home_bg_widgets, onOpenWidgets, item)
                     Shortcut(R.string.home_wallpaper, R.drawable.home_cat_wallpaper, R.drawable.home_bg_wallpaper, onOpenWallpapers, item)
+                    Shortcut(R.string.home_ringtones, R.drawable.home_cat_ringtone, R.drawable.home_bg_wallpaper, onOpenRingtones, item)
                 }
             }
             item(key = "tabs") {
@@ -120,26 +123,30 @@ fun HomeScreen(
 }
 
 @Composable
-private fun Header() {
+private fun Header(onOpenMine: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Hai nút này chưa có màn đích trong thiết kế.
-        RoundIcon(R.drawable.ic_home_profile, R.string.home_profile)
+        RoundIcon(R.drawable.ic_home_profile, R.string.home_profile, onOpenMine)
         Text(
             stringResource(R.string.home_title),
             style = HomeText.Title.copy(brush = HomeColors.Gradient),
         )
+        // Nút tìm kiếm chưa có màn đích trong thiết kế.
         RoundIcon(R.drawable.ic_home_search, R.string.home_search)
     }
 }
 
 @Composable
-private fun RoundIcon(@DrawableRes icon: Int, @StringRes description: Int) {
+private fun RoundIcon(@DrawableRes icon: Int, @StringRes description: Int, onClick: (() -> Unit)? = null) {
     Box(
-        Modifier.size(32.dp).background(HomeColors.Grey50, CircleShape),
+        Modifier
+            .size(32.dp)
+            .clip(CircleShape)
+            .background(HomeColors.Grey50)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         Image(painterResource(icon), contentDescription = stringResource(description), Modifier.size(20.dp))

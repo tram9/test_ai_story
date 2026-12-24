@@ -76,4 +76,31 @@
     <string name="diy_font_default">Mặc định</string>
     <string name="diy_font_condensed">Chữ hẹp</string>
     <string name="diy_font_time_hint">Font áp dụng cho thứ và ngày; giờ dùng font hệ thống.</string>
+    <!-- Mine -->
+    <string name="mine_title">Của tôi</string>
+    <string name="mine_my_theme">Theme của tôi</string>
+    <string name="mine_language">Ngôn ngữ</string>
+    <string name="mine_rate">Đánh giá ứng dụng</string>
+    <string name="mine_privacy">Chính sách quyền riêng tư</string>
+    <string name="mine_version">Phiên bản ứng dụng</string>
+    <string name="mine_version_value">Phiên bản %1$s</string>
+
+    <!-- My Theme -->
+    <string name="my_theme_tab_themes">Theme</string>
+    <string name="my_theme_tab_icons">Icon</string>
+    <string name="my_theme_tab_widget">Widget</string>
+    <string name="my_theme_tab_wallpaper">Hình nền</string>
+    <string name="my_theme_used">Đang dùng</string>
+    <string name="my_theme_add_new">Thêm mới</string>
+    <string name="my_theme_empty_themes_title">Chưa có theme nào</string>
+    <string name="my_theme_empty_themes">Tạo theme của riêng bạn để làm mới màn hình.</string>
+    <string name="my_theme_empty_icons_title">Chưa có icon nào</string>
+    <string name="my_theme_empty_icons">Đổi icon ứng dụng theo phong cách bạn thích.</string>
+    <string name="my_theme_empty_widgets_title">Chưa có widget nào</string>
+    <string name="my_theme_empty_widgets">Thêm widget để màn hình chính thật khác biệt.</string>
+    <string name="my_theme_empty_wallpaper_title">Chưa có hình nền nào</string>
+    <string name="my_theme_empty_wallpaper">Tìm hình bạn thích và đặt ngay!</string>
+    <string name="my_theme_delete">Xoá</string>
+    <string name="my_theme_delete_message">Bạn chắc chắn muốn xoá mục này?</string>
+    <string name="my_theme_cancel">Huỷ</string>
 </resources>

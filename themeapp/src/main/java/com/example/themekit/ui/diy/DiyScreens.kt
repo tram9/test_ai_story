@@ -52,7 +52,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.themekit.R
 import com.example.themekit.data.diy.DiyWidgetStyle
@@ -193,7 +193,7 @@ internal fun DiyScaffold(
 // =============================================================================================
 
 @Composable
-fun DiyWidgetScreen(onBack: () -> Unit, vm: DiyCanvasViewModel = hiltViewModel()) {
+fun DiyWidgetScreen(onBack: () -> Unit, vm: DiyCanvasViewModel = koinViewModel()) {
     val design by vm.design.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
     val size by vm.widgetSize.collectAsStateWithLifecycle()
@@ -333,7 +333,7 @@ private fun WidgetFont.label(): String = when (this) {
 // =============================================================================================
 
 @Composable
-fun DiyPhotoWallScreen(onBack: () -> Unit, vm: DiyCanvasViewModel = hiltViewModel()) {
+fun DiyPhotoWallScreen(onBack: () -> Unit, vm: DiyCanvasViewModel = koinViewModel()) {
     val design by vm.design.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()

@@ -23,7 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.themekit.R
 import com.example.themekit.data.model.ContentItem
@@ -37,7 +37,7 @@ import com.example.themekit.ui.common.thumbAspectRatio
 fun CategoryScreen(
     onBack: () -> Unit,
     onOpenItem: (ContentItem) -> Unit,
-    viewModel: CategoryViewModel = hiltViewModel(),
+    viewModel: CategoryViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val aspect = viewModel.type.thumbAspectRatio()

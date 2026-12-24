@@ -15,13 +15,10 @@ import android.graphics.RectF
 import android.graphics.Shader
 import com.example.themekit.data.model.IconSpec
 import com.example.themekit.data.model.ResourceDetail
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlin.math.min
 
 /** Một app trong bộ icon của thiết kế. [id] là tên file glyph, [packages] là các app tương ứng. */
@@ -95,9 +92,8 @@ data class CustomIconStyle(
 )
 
 /** Vẽ icon tự thiết kế và giữ bộ icon vừa tạo để màn "Selected Icons" đọc lại. */
-@Singleton
-class DiyIconFactory @Inject constructor(
-    @ApplicationContext private val context: Context,
+class DiyIconFactory(
+    private val context: Context,
 ) {
     private val assetCache = ConcurrentHashMap<String, Bitmap>()
 
@@ -177,7 +173,7 @@ class DiyIconFactory @Inject constructor(
      * để mỗi icon trỏ tới đúng app đang có trên máy.
      */
     fun load(key: String, installed: Map<String, String>): ResourceDetail {
-        val dir = File(File(context.cacheDir, DIR), key)
+        val dir = kept(key).takeIf { it.isDirectory } ?: File(File(context.cacheDir, DIR), key)
         val icons = DiySetApps.mapNotNull { app ->
             val file = File(dir, "${app.id}.png").takeIf { it.exists() } ?: return@mapNotNull null
             val target = app.packages.firstOrNull { it in installed } ?: app.packages.first()
@@ -185,6 +181,19 @@ class DiyIconFactory @Inject constructor(
         }
         return ResourceDetail(key, "icon", "DIY Icons", "", "", icons = icons)
     }
+
+    /** Chép bộ [key] ra chỗ lâu dài cho My Theme; [export] chỉ giữ bộ mới nhất trong cache. */
+    suspend fun keep(key: String) = withContext(Dispatchers.IO) {
+        val source = File(File(context.cacheDir, DIR), key)
+        if (source.isDirectory) source.copyRecursively(kept(key), overwrite = true)
+    }
+
+    /** Bỏ bản đã giữ, khi người dùng xoá bộ khỏi My Theme. */
+    fun discard(key: String) {
+        kept(key).deleteRecursively()
+    }
+
+    private fun kept(key: String) = File(File(context.filesDir, DIR), key)
 
     private companion object {
         const val DIR = "diy_set"

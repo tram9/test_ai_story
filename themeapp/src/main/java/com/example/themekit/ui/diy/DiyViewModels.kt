@@ -19,8 +19,6 @@ import com.example.themekit.data.diy.ElementKind
 import com.example.themekit.widget.ClockStyle
 import com.example.themekit.widget.WidgetFont
 import com.example.themekit.widget.WidgetSize
-import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,7 +26,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
 import kotlin.math.roundToInt
 
 /** Kết quả hiển thị bằng Snackbar. */
@@ -53,9 +50,8 @@ enum class WallpaperTarget(val flags: Int, @StringRes val label: Int) {
 // DIY Widget + DIY Photo Wall: cùng một trình chỉnh canvas
 // =============================================================================================
 
-@HiltViewModel
-class DiyCanvasViewModel @Inject constructor(
-    @ApplicationContext private val context: Context,
+class DiyCanvasViewModel(
+    private val context: Context,
     private val widgetApplier: WidgetApplier,
     private val wallpaperApplier: WallpaperApplier,
 ) : ViewModel() {

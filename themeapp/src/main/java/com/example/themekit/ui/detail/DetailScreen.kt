@@ -38,7 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.themekit.R
 import com.example.themekit.data.model.ContentType
@@ -54,7 +54,7 @@ import com.example.themekit.widget.WidgetSize
 fun DetailScreen(
     onBack: () -> Unit,
     onApplyTheme: () -> Unit = {},
-    viewModel: DetailViewModel = hiltViewModel(),
+    viewModel: DetailViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val applyState by viewModel.applyState.collectAsStateWithLifecycle()

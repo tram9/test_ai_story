@@ -20,26 +20,32 @@ import com.example.themekit.data.model.ContentType
 import com.example.themekit.data.model.IconSpec
 import com.example.themekit.data.model.ResourceDetail
 import com.example.themekit.data.model.WidgetSpec
+import com.example.themekit.data.mytheme.MyThemeStore
+import com.example.themekit.data.mytheme.SavedItem
+import com.example.themekit.data.mytheme.SavedKind
 import com.example.themekit.data.repository.ContentRepository
 import com.example.themekit.ui.navigation.ApplyRoute
+import com.example.themekit.ui.widgets.isSupported
 import com.example.themekit.widget.WidgetPinCallbackReceiver
 import com.example.themekit.widget.WidgetSize
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** Giá trị `ApplyRoute.type` cho bộ icon tự thiết kế; khoá là khoá của [DiyIconFactory.export]. */
 const val DIY_ICONS_TYPE = "diy_icons"
 
-/** Ba tab của màn Install. */
+/** Các tab của màn Install; [THEMES] (xem trước cả theme) chỉ có khi mở từ My Theme. */
 enum class InstallTab(val label: String) {
+    THEMES("Themes"),
     WALLPAPERS("Wallpapers"),
     ICONS("Icons"),
     WIDGET("Widget"),
@@ -72,7 +78,7 @@ data class InstallState(
     val loading: Boolean = true,
     val error: String? = null,
     /** Chỉ các tab mà theme thực sự có dữ liệu. */
-    val tabs: List<InstallTab> = InstallTab.entries,
+    val tabs: List<InstallTab> = InstallTab.entries - InstallTab.THEMES,
     val tab: InstallTab = InstallTab.WALLPAPERS,
     val iconRows: List<IconRow> = emptyList(),
     /** App đã cài, để chọn app cho từng icon. */
@@ -92,6 +98,8 @@ data class InstallState(
     val iconSet: Boolean = false,
     /** Bộ icon tự thiết kế ở màn DIY Icons. */
     val diy: Boolean = false,
+    /** Ảnh ghép của cả theme, cho tab Themes. */
+    val themePreview: String = "",
     /** Package gán cho từng dòng lúc mới mở màn. */
     val initialApps: Map<String, String?> = emptyMap(),
 ) {
@@ -110,8 +118,7 @@ data class InstallState(
 /** [current]/[total]: đang hỏi icon thứ mấy. */
 data class IconPinProgress(val current: Int, val total: Int, val currentLabel: String = "")
 
-@HiltViewModel
-class ApplyThemeViewModel @Inject constructor(
+class ApplyThemeViewModel(
     savedStateHandle: SavedStateHandle,
     private val repository: ContentRepository,
     private val wallpaper: WallpaperApplier,
@@ -120,6 +127,7 @@ class ApplyThemeViewModel @Inject constructor(
     private val appsProvider: InstalledAppsProvider,
     private val drafts: IconDraftStore,
     private val diyIcons: DiyIconFactory,
+    private val myThemes: MyThemeStore,
 ) : ViewModel() {
 
     private val route = savedStateHandle.toRoute<ApplyRoute>()
@@ -139,12 +147,18 @@ class ApplyThemeViewModel @Inject constructor(
     /** Package đang chờ launcher xác nhận -> id dòng. */
     private val pendingRows = mutableMapOf<String, String>()
     private var widgetRequested = false
+    /** Mẫu và cỡ đang chờ launcher xác nhận, để ghi vào My Theme. */
+    private var requestedWidget: Pair<WidgetSpec, WidgetSize>? = null
     private var awaitingDialog = false
     private var sawPause = false
     private var fallbackJob: Job? = null
 
     init {
         load()
+        // Cài được bất cứ phần nào (popup thành công hiện lên) thì đưa vào My Theme.
+        viewModelScope.launch {
+            _state.map { it.success }.distinctUntilChanged().filterNotNull().collect(::saveToMyTheme)
+        }
         viewModelScope.launch {
             IconPinCallbackReceiver.pinned.collect { pkg ->
                 val row = pendingRows.remove(pkg) ?: return@collect
@@ -199,23 +213,31 @@ class ApplyThemeViewModel @Inject constructor(
                     IconRow(spec, label, app)
                 }.sortedBy { it.app == null }
 
-                // Mẫu không có nền riêng thì không dựng được xem trước đúng -> bỏ.
+                // Cùng bộ lọc với tab Widget: bỏ loại app chưa dựng được (pin, thời tiết...) và mẫu không có nền.
                 val widgets = filled.widgets.ifEmpty { listOfNotNull(filled.widget) }
-                    .filter { it.backgroundSmall != null || it.backgroundMedium != null || it.backgroundLarge != null }
+                    .filter { it.isSupported() }
                     .distinctBy { Triple(it.backgroundSmall, it.backgroundMedium, it.backgroundLarge) }
 
+                val preview = route.thumb.ifBlank { filled.thumbUrl }
+                val wallpaperTab = InstallTab.WALLPAPERS.takeIf { !iconSet && filled.bestImageUrl() != null }
+                val fromMyTheme = route.fromMyTheme && !iconSet
+                // Thứ tự theo thiết kế: từ My Theme thì Themes đứng đầu và hình nền xuống cuối.
                 val tabs = listOfNotNull(
-                    InstallTab.WALLPAPERS.takeIf { !iconSet && filled.bestImageUrl() != null },
+                    InstallTab.THEMES.takeIf { fromMyTheme && preview.isNotBlank() },
+                    wallpaperTab.takeUnless { fromMyTheme },
                     InstallTab.ICONS.takeIf { rows.isNotEmpty() },
                     InstallTab.WIDGET.takeIf { !iconSet && widgets.isNotEmpty() },
+                    wallpaperTab.takeIf { fromMyTheme },
                 )
                 _state.update {
                     it.copy(
                         detail = filled,
+                        themePreview = preview,
                         loading = false,
                         error = if (tabs.isEmpty()) "There is nothing to install here" else null,
                         tabs = tabs,
-                        tab = tabs.firstOrNull() ?: InstallTab.WALLPAPERS,
+                        tab = tabs.firstOrNull { tab -> tab.name == route.tab }
+                            ?: tabs.firstOrNull() ?: InstallTab.WALLPAPERS,
                         iconRows = rows,
                         initialApps = rows.associate { row -> row.id to row.app?.packageName },
                         // Thiết kế mở màn Selected Icons với mọi app có trên máy đã được tick.
@@ -288,6 +310,7 @@ class ApplyThemeViewModel @Inject constructor(
     fun addWidget(spec: WidgetSpec, size: WidgetSize) {
         val d = _state.value.detail ?: return
         widgetRequested = true
+        requestedWidget = spec to size
         runBusy(success = null) { widget.apply(d.copy(widget = spec), size) }
     }
 
@@ -316,7 +339,9 @@ class ApplyThemeViewModel @Inject constructor(
 
     /** "Continue Setup": sang tab kế tiếp; ở tab cuối thì chỉ đóng popup. */
     fun continueSetup() = _state.update {
-        val current = it.success?.tab ?: return@update it
+        val done = it.success ?: return@update it
+        // Cài từ tab Themes thì đi tiếp từ đó sang Icons.
+        val current = if (it.tab == InstallTab.THEMES) InstallTab.THEMES else done.tab
         val next = it.tabs.getOrNull(it.tabs.indexOf(current) + 1)
         it.copy(success = null, tab = next ?: it.tab)
     }
@@ -410,6 +435,52 @@ class ApplyThemeViewModel @Inject constructor(
     }
 
     fun consumeBanner() = _state.update { it.copy(banner = null) }
+
+    private suspend fun saveToMyTheme(success: InstallSuccess) {
+        val detail = _state.value.detail ?: return
+        // Bộ tự thiết kế nằm trong cache và bị thay khi tạo bộ mới -> giữ bản riêng.
+        if (diy) diyIcons.keep(route.key)
+        val icons = if (diy) {
+            diyIcons.load(route.key, emptyMap()).icons.map { it.url }.take(6)
+        } else {
+            detail.icons.distinctBy { it.target }.take(6).map { it.url }
+        }
+        val item = SavedItem(
+            kind = SavedKind.ICONS,
+            key = route.key,
+            title = detail.title,
+            thumbUrl = _state.value.themePreview,
+            icons = icons,
+            diy = diy,
+        )
+        if (type == ContentType.ICON) {
+            myThemes.save(item)
+            return
+        }
+        myThemes.save(item.copy(kind = SavedKind.THEME, icons = emptyList()))
+
+        // Phần vừa cài từ theme cũng hiện ở tab riêng của nó.
+        val part = item.copy(themeKey = route.key, themeThumb = item.thumbUrl)
+        when (success) {
+            InstallSuccess.ICON -> myThemes.save(part)
+            InstallSuccess.WIDGET -> requestedWidget?.let { (spec, size) ->
+                // Một theme có nhiều mẫu widget nên khoá kèm ảnh nền của mẫu.
+                val background = spec.backgroundSmall ?: spec.backgroundMedium ?: spec.backgroundLarge
+                myThemes.save(
+                    part.copy(
+                        kind = SavedKind.WIDGET,
+                        key = "${route.key}/$background",
+                        icons = emptyList(),
+                        widget = spec,
+                        widgetSize = size,
+                    ),
+                )
+            }
+            InstallSuccess.WALLPAPER -> detail.bestImageUrl()?.let { url ->
+                myThemes.save(part.copy(kind = SavedKind.WALLPAPER, thumbUrl = url, icons = emptyList()))
+            }
+        }
+    }
 
     private companion object {
         const val DIALOG_WAIT_MS = 2500L

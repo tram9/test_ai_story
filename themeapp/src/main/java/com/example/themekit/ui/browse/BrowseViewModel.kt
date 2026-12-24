@@ -5,10 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.example.themekit.data.model.ContentGroup
 import com.example.themekit.data.model.ContentType
 import com.example.themekit.data.repository.ContentRepository
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,16 +26,10 @@ data class BrowseUiState(
 )
 
 /** Lists groups of one [ContentType], paging with offset + fetch_size. */
-@HiltViewModel(assistedFactory = BrowseViewModel.Factory::class)
-class BrowseViewModel @AssistedInject constructor(
-    @Assisted val type: ContentType,
+class BrowseViewModel(
+    val type: ContentType,
     private val repository: ContentRepository,
 ) : ViewModel() {
-
-    @AssistedFactory
-    interface Factory {
-        fun create(type: ContentType): BrowseViewModel
-    }
 
     private val _state = MutableStateFlow(BrowseUiState())
     val state: StateFlow<BrowseUiState> = _state.asStateFlow()

@@ -13,13 +13,10 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import com.example.themekit.data.model.IconSpec
 import com.example.themekit.data.model.ResourceDetail
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Áp dụng bộ icon giống app mẫu: với mỗi icon trong [ResourceDetail.icons], ghim một
@@ -31,9 +28,8 @@ import javax.inject.Singleton
  * Android hiện mỗi shortcut một hộp thoại xác nhận; vì vậy giới hạn [MAX_PIN] icon mỗi lần,
  * ưu tiên các app đã cài.
  */
-@Singleton
-class IconShortcutApplier @Inject constructor(
-    @ApplicationContext private val context: Context,
+class IconShortcutApplier(
+    private val context: Context,
     private val downloader: ImageDownloader,
 ) : ContentApplier {
 

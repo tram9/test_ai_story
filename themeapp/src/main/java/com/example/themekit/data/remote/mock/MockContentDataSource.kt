@@ -9,7 +9,6 @@ import com.example.themekit.data.model.PageData
 import com.example.themekit.data.model.ResourceDetail
 import com.example.themekit.data.remote.ContentDataSource
 import kotlinx.coroutines.delay
-import javax.inject.Inject
 
 /**
  * In-memory backend used until the real server exists (Milestone 2/3).
@@ -19,10 +18,8 @@ import javax.inject.Inject
  * draws locally instead of fetching. Response shapes and error codes match the real API.
  */
 class MockContentDataSource(
-    private val latencyMs: Long,
+    private val latencyMs: Long = 400,
 ) : ContentDataSource {
-
-    @Inject constructor() : this(latencyMs = 400)
 
     override suspend fun page(
         type: String, offset: Int, fetchSize: Int, lang: String, nation: String,

@@ -8,17 +8,18 @@ import com.example.themekit.data.apply.ApplyResult
 import com.example.themekit.data.apply.WallpaperApplier
 import com.example.themekit.data.model.ContentGroup
 import com.example.themekit.data.model.ContentItem
+import com.example.themekit.data.mytheme.MyThemeStore
+import com.example.themekit.data.mytheme.SavedItem
+import com.example.themekit.data.mytheme.SavedKind
 import com.example.themekit.data.repository.ContentRepository
 import com.example.themekit.data.repository.topThemes
 import com.example.themekit.ui.navigation.WallpaperPagerRoute
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class WallpaperState(
     /** Hình được bấm ở lưới, hiện ngay trong lúc chờ cả danh sách. */
@@ -34,11 +35,11 @@ data class WallpaperState(
     val topThemes: ContentGroup? = null,
 )
 
-@HiltViewModel
-class WallpaperViewModel @Inject constructor(
+class WallpaperViewModel(
     savedStateHandle: SavedStateHandle,
     private val repository: ContentRepository,
     private val applier: WallpaperApplier,
+    private val myThemes: MyThemeStore,
 ) : ViewModel() {
 
     private val route = savedStateHandle.toRoute<WallpaperPagerRoute>()
@@ -68,6 +69,17 @@ class WallpaperViewModel @Inject constructor(
         _state.update { it.copy(busy = true, failed = false) }
         viewModelScope.launch {
             val ok = applier.applyUrl(wallpaper.thumbUrl, flags) == ApplyResult.Success
+            if (ok) {
+                myThemes.save(
+                    SavedItem(
+                        kind = SavedKind.WALLPAPER,
+                        key = wallpaper.key,
+                        title = wallpaper.title,
+                        thumbUrl = wallpaper.thumbUrl,
+                        categoryKey = route.categoryKey,
+                    ),
+                )
+            }
             _state.update { it.copy(busy = false, failed = !ok, done = ok) }
             if (ok) loadTopThemes()
         }

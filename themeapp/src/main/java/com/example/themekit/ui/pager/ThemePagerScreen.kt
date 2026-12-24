@@ -43,7 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.airbnb.lottie.compose.LottieAnimation
@@ -63,7 +63,7 @@ import kotlin.math.abs
 fun ThemePagerScreen(
     onBack: () -> Unit,
     onGetTheme: (ContentItem) -> Unit,
-    viewModel: ThemePagerViewModel = hiltViewModel(),
+    viewModel: ThemePagerViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current

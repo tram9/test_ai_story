@@ -13,13 +13,11 @@ import com.example.themekit.data.model.ResourceDetail
 import com.example.themekit.data.repository.ContentRepository
 import com.example.themekit.ui.navigation.DetailRoute
 import com.example.themekit.widget.WidgetSize
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 sealed interface DetailUiState {
     data object Loading : DetailUiState
@@ -37,8 +35,7 @@ sealed interface ApplyUiState {
 }
 
 /** Fetches `resource/{key}` — the step that yields the downloadable asset URL. */
-@HiltViewModel
-class DetailViewModel @Inject constructor(
+class DetailViewModel(
     savedStateHandle: SavedStateHandle,
     private val repository: ContentRepository,
     private val appliers: ContentApplierResolver,

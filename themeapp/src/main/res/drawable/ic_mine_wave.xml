@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chuyển từ SVG xuất ở Figma (màn Mine). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="152dp"
+    android:height="56dp"
+    android:viewportWidth="152"
+    android:viewportHeight="56">
+    <path
+        android:pathData="M74.0711 26.8076C97.5269 0.901237 135.797 -1.48096 152 0.566241V55.8406H9.67081C5.91992 56.0679 2.6356 56.0379 0 55.8406H9.67081C27.1494 54.7816 54.7595 48.1368 74.0711 26.8076Z"
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.25" />
+</vector>

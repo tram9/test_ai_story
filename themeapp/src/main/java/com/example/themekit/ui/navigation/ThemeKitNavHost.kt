@@ -1,6 +1,8 @@
 package com.example.themekit.ui.navigation
 
 import android.app.Activity
+import org.koin.compose.viewmodel.koinViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,16 +39,23 @@ import com.example.themekit.ui.browse.BrowseScreen
 import com.example.themekit.ui.category.CategoryScreen
 import com.example.themekit.ui.apply.ApplyThemeScreen
 import com.example.themekit.ui.apply.DIY_ICONS_TYPE
+import com.example.themekit.ui.apply.InstallTab
 import com.example.themekit.ui.detail.DetailScreen
 import com.example.themekit.ui.diy.DiyHomeScreen
 import com.example.themekit.ui.diy.DiyIconScreen
 import com.example.themekit.ui.diy.DiyPhotoWallScreen
 import com.example.themekit.ui.diy.DiyWidgetScreen
 import com.example.themekit.ui.home.HomeScreen
+import com.example.themekit.data.mytheme.SavedKind
+import com.example.themekit.ui.mine.MineScreen
+import com.example.themekit.ui.mine.MyThemeScreen
+import com.example.themekit.ui.mine.MyThemeViewModel
 import com.example.themekit.ui.iconsets.IconSetsScreen
 import com.example.themekit.ui.widgets.WidgetListScreen
 import com.example.themekit.ui.widgets.WidgetSizeScreen
 import com.example.themekit.ui.pager.ThemePagerScreen
+import com.example.themekit.ui.ringtone.RingtoneListScreen
+import com.example.themekit.ui.ringtone.RingtonePlayerScreen
 import com.example.themekit.ui.wallpaper.WallpaperListScreen
 import com.example.themekit.ui.wallpaper.WallpaperScreen
 
@@ -62,12 +71,18 @@ fun ThemeKitNavHost(navController: NavHostController = rememberNavController()) 
     // Ba tab này có thanh đầu riêng theo thiết kế.
     val ownHeader = currentTab == TopLevelTab.ICONS || currentTab == TopLevelTab.WIDGETS ||
         currentTab == TopLevelTab.WALLPAPERS
+    // Màn Ringtone nền đen -> icon thanh hệ thống phải sáng kể cả khi máy ở light mode.
+    val onDark = destination?.hasRoute<RingtonesRoute>() == true ||
+        destination?.hasRoute<RingtonePlayerRoute>() == true
     SystemBarIcons(
+        onDark = onDark,
         onWhite = isHome || ownHeader || destination?.hasRoute<ThemePagerRoute>() == true ||
             destination?.hasRoute<WidgetSizeRoute>() == true ||
             destination?.hasRoute<WallpaperPagerRoute>() == true ||
             destination?.hasRoute<DiyIconRoute>() == true ||
-            destination?.hasRoute<ApplyRoute>() == true,
+            destination?.hasRoute<ApplyRoute>() == true ||
+            destination?.hasRoute<MineRoute>() == true ||
+            destination?.hasRoute<MyThemeRoute>() == true,
     )
 
     Scaffold(
@@ -104,6 +119,70 @@ fun ThemeKitNavHost(navController: NavHostController = rememberNavController()) 
                     onOpenDiy = { navController.navigate(DiyIconRoute) },
                     onOpenWidgets = { navController.navigate(WidgetsRoute) },
                     onOpenWallpapers = { navController.navigate(WallpapersRoute) },
+                    onOpenMine = { navController.navigate(MineRoute) },
+                    onOpenRingtones = { navController.navigate(RingtonesRoute) },
+                )
+            }
+            composable<RingtonesRoute> {
+                RingtoneListScreen(
+                    onBack = navController::popBackStack,
+                    onOpenRingtone = { navController.navigate(RingtonePlayerRoute(it.id)) },
+                )
+            }
+            composable<RingtonePlayerRoute> {
+                RingtonePlayerScreen(onBack = navController::popBackStack)
+            }
+            composable<MineRoute> {
+                val saved by koinViewModel<MyThemeViewModel>().themes.collectAsStateWithLifecycle()
+                MineScreen(
+                    themeCount = saved.items.size,
+                    onBack = navController::popBackStack,
+                    onOpenMyTheme = { navController.navigate(MyThemeRoute) },
+                )
+            }
+            composable<MyThemeRoute> {
+                MyThemeScreen(
+                    onBack = navController::popBackStack,
+                    // Mở lại đúng màn cài của mục đã lưu.
+                    onOpen = { item ->
+                        // Phần cài từ trong theme: mở lại màn cài theme ở đúng tab.
+                        val themeTab = when (item.kind) {
+                            SavedKind.THEME -> InstallTab.THEMES
+                            SavedKind.ICONS -> InstallTab.ICONS
+                            SavedKind.WIDGET -> InstallTab.WIDGET
+                            SavedKind.WALLPAPER -> InstallTab.WALLPAPERS
+                        }
+                        navController.navigate(
+                            if (item.themeKey.isNotEmpty()) {
+                                ApplyRoute(
+                                    ContentType.THEME.path,
+                                    item.themeKey,
+                                    item.themeThumb,
+                                    fromMyTheme = true,
+                                    tab = themeTab.name,
+                                )
+                            } else when (item.kind) {
+                                SavedKind.THEME ->
+                                    ApplyRoute(ContentType.THEME.path, item.key, item.thumbUrl, fromMyTheme = true)
+                                SavedKind.ICONS -> ApplyRoute(
+                                    if (item.diy) DIY_ICONS_TYPE else ContentType.ICON.path,
+                                    item.key,
+                                    item.thumbUrl,
+                                    fromMyTheme = true,
+                                )
+                                SavedKind.WIDGET -> WidgetSizeRoute(item.key)
+                                SavedKind.WALLPAPER -> WallpaperPagerRoute(item.categoryKey, item.key, item.thumbUrl)
+                            },
+                        )
+                    },
+                    onAddNew = { kind ->
+                        when (kind) {
+                            SavedKind.THEME -> navController.popBackStack(ThemesRoute, inclusive = false)
+                            SavedKind.ICONS -> navController.navigate(IconsRoute)
+                            SavedKind.WIDGET -> navController.navigate(WidgetsRoute)
+                            SavedKind.WALLPAPER -> navController.navigate(WallpapersRoute)
+                        }
+                    },
                 )
             }
             composable<ThemePagerRoute> {
@@ -198,14 +277,14 @@ fun ThemeKitNavHost(navController: NavHostController = rememberNavController()) 
  * theo màn đang mở để hai màn trắng chuyển qua nhau không ghi đè lẫn nhau.
  */
 @Composable
-private fun SystemBarIcons(onWhite: Boolean) {
+private fun SystemBarIcons(onWhite: Boolean, onDark: Boolean = false) {
     val view = LocalView.current
     val darkTheme = isSystemInDarkTheme()
     SideEffect {
         val window = (view.context as? Activity)?.window ?: return@SideEffect
         WindowCompat.getInsetsController(window, view).run {
-            isAppearanceLightStatusBars = onWhite || !darkTheme
-            isAppearanceLightNavigationBars = onWhite || !darkTheme
+            isAppearanceLightStatusBars = !onDark && (onWhite || !darkTheme)
+            isAppearanceLightNavigationBars = !onDark && (onWhite || !darkTheme)
         }
     }
 }

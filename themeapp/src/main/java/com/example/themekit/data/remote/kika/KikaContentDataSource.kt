@@ -9,8 +9,13 @@ import com.example.themekit.data.model.IconSpec
 import com.example.themekit.data.model.WidgetSpec
 import com.example.themekit.data.model.ResourceDetail
 import com.example.themekit.data.remote.ContentDataSource
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import io.ktor.client.HttpClient
+import io.ktor.client.plugins.timeout
+import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpHeaders
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -20,11 +25,7 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.net.HttpURLConnection
-import java.net.URL
 import java.net.URLEncoder
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Gọi THẲNG API Kika thật và ánh xạ JSON của họ về model nội bộ.
@@ -35,8 +36,9 @@ import javax.inject.Singleton
  *  - category: wallpaper -> wallpaper/category/{key}/resources, còn lại -> pack/category/{key}/resources
  *  - resource: icon -> icon/resource/{key}, widget -> widget/{key}/resource, còn lại -> pack/resource/{key}
  */
-@Singleton
-class KikaContentDataSource @Inject constructor() : ContentDataSource {
+class KikaContentDataSource(
+    private val client: HttpClient,
+) : ContentDataSource {
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private val TAG = "KikaDS"
@@ -164,29 +166,28 @@ class KikaContentDataSource @Inject constructor() : ContentDataSource {
     /** Trả JsonObject gốc, hoặc null nếu lỗi mạng. */
     private suspend fun request(
         path: String, offset: Int, fetchSize: Int, lang: String, nation: String,
-    ): JsonObject? = withContext(Dispatchers.IO) {
+    ): JsonObject? {
         val query = KikaConfig.commonParams(offset, fetchSize, lang, nation)
             .entries.joinToString("&") { (k, v) -> "$k=${URLEncoder.encode(v, "UTF-8")}" }
-        val url = URL(KikaConfig.BASE_URL + path + "?" + query)
+        val url = KikaConfig.BASE_URL + path + "?" + query
         Log.d(TAG, "GET $url")
-        val conn = (url.openConnection() as HttpURLConnection).apply {
-            requestMethod = "GET"
-            connectTimeout = 15_000
-            readTimeout = 20_000
-            setRequestProperty("User-Agent", KikaConfig.userAgent)
-            setRequestProperty("Accept", "application/json")
-        }
-        try {
-            val code = conn.responseCode
-            val stream = if (code in 200..299) conn.inputStream else conn.errorStream
-            val body = stream?.bufferedReader()?.use { it.readText() } ?: return@withContext null
-            Log.d(TAG, "HTTP $code len=${body.length} ${body.take(160)}")
+        return try {
+            val response = client.get(url) {
+                header(HttpHeaders.UserAgent, KikaConfig.userAgent)
+                header(HttpHeaders.Accept, "application/json")
+                timeout {
+                    connectTimeoutMillis = 15_000
+                    socketTimeoutMillis = 20_000
+                }
+            }
+            val body = response.bodyAsText()
+            Log.d(TAG, "HTTP ${response.status.value} len=${body.length} ${body.take(160)}")
             json.parseToJsonElement(body) as? JsonObject
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "request failed: ${e.javaClass.simpleName}: ${e.message}")
             null
-        } finally {
-            conn.disconnect()
         }
     }
 

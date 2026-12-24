@@ -6,7 +6,6 @@ import com.example.themekit.data.model.ContentGroup
 import com.example.themekit.data.model.ContentItem
 import com.example.themekit.data.model.ContentType
 import com.example.themekit.data.repository.ContentRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +13,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class HomeUiState(
     /** Mỗi tab là một mục theme của server. */
@@ -25,8 +23,7 @@ data class HomeUiState(
     val error: String? = null,
 )
 
-@HiltViewModel
-class HomeViewModel @Inject constructor(
+class HomeViewModel(
     private val repository: ContentRepository,
 ) : ViewModel() {
 

@@ -2,8 +2,6 @@ package com.example.themekit.data.apply
 
 import com.example.themekit.data.model.ContentType
 import com.example.themekit.data.model.ResourceDetail
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** Kết quả áp dụng một nội dung lên máy. */
 sealed interface ApplyResult {
@@ -27,8 +25,7 @@ interface ContentApplier {
  * - WIDGET: cần render template của widget + pin AppWidget -> milestone riêng.
  * - STICKER: không có khái niệm "áp dụng" lên hệ thống.
  */
-@Singleton
-class ContentApplierResolver @Inject constructor(
+class ContentApplierResolver(
     private val wallpaper: WallpaperApplier,
     private val icon: IconShortcutApplier,
     private val widget: WidgetApplier,

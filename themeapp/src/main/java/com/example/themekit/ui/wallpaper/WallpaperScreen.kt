@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.example.themekit.R
@@ -71,7 +71,7 @@ fun WallpaperScreen(
     onBack: () -> Unit,
     onDiscover: () -> Unit,
     onOpenTheme: (theme: ContentItem, categoryTitle: String, categoryKey: String) -> Unit,
-    viewModel: WallpaperViewModel = hiltViewModel(),
+    viewModel: WallpaperViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 

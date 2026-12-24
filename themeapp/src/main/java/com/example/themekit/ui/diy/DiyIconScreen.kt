@@ -49,7 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.themekit.R
 import com.example.themekit.data.diy.CustomIconStyle
@@ -77,7 +77,7 @@ private val GlyphColors = listOf(
 fun DiyIconScreen(
     onBack: () -> Unit,
     onContinue: (setKey: String) -> Unit,
-    viewModel: DiyIconViewModel = hiltViewModel(),
+    viewModel: DiyIconViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var picking by rememberSaveable { mutableStateOf<Picking?>(null) }

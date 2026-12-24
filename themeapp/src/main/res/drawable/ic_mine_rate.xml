@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chuyển từ SVG xuất ở Figma (màn Mine). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16.8dp"
+    android:height="16.8dp"
+    android:viewportWidth="16.8"
+    android:viewportHeight="16.8">
+    <path
+        android:pathData="M9.61101 2.456L10.843 4.92C11.011 5.263 11.459 5.592 11.837 5.655L14.07 6.026C15.498 6.264 15.834 7.3 14.805 8.322L13.069 10.058C12.775 10.352 12.614 10.919 12.705 11.325L13.202 13.474C13.594 15.175 12.691 15.833 11.186 14.944L9.09301 13.705C8.71501 13.481 8.09201 13.481 7.70701 13.705L5.61401 14.944C4.11601 15.833 3.20601 15.168 3.59801 13.474L4.09501 11.325C4.18601 10.919 4.02501 10.352 3.73101 10.058L1.99501 8.322C0.97301 7.3 1.30201 6.264 2.73001 6.026L4.96301 5.655C5.33401 5.592 5.78201 5.263 5.95001 4.92L7.18201 2.456C7.85401 1.119 8.94601 1.119 9.61101 2.456Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

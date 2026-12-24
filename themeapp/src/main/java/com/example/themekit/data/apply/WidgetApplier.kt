@@ -20,22 +20,18 @@ import com.example.themekit.widget.WidgetConfig
 import com.example.themekit.widget.WidgetConfigStore
 import com.example.themekit.widget.WidgetPinCallbackReceiver
 import com.example.themekit.widget.WidgetSize
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.FileOutputStream
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * "Add widget": lưu ảnh nền SẠCH (nếu có) + màu chữ thành cấu hình chờ, rồi ghim widget
  * kích thước [WidgetSize] đã chọn. Launcher trả appWidgetId qua [WidgetPinCallbackReceiver]
  * để cấu hình gắn đúng widget đó.
  */
-@Singleton
-class WidgetApplier @Inject constructor(
-    @ApplicationContext private val context: Context,
+class WidgetApplier(
+    private val context: Context,
     private val downloader: ImageDownloader,
 ) : ContentApplier {
 

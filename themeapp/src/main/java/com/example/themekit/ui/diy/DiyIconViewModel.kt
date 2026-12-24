@@ -9,8 +9,6 @@ import com.example.themekit.data.diy.CustomIconStyle
 import com.example.themekit.data.diy.DiyBitmaps
 import com.example.themekit.data.diy.DiyIconFactory
 import com.example.themekit.data.diy.IconBackground
-import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,7 +17,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
 
 data class DiyIconState(
     val style: CustomIconStyle = CustomIconStyle(),
@@ -35,9 +32,8 @@ data class DiyIconState(
     val error: String? = null,
 )
 
-@HiltViewModel
-class DiyIconViewModel @Inject constructor(
-    @ApplicationContext private val context: Context,
+class DiyIconViewModel(
+    private val context: Context,
     val factory: DiyIconFactory,
 ) : ViewModel() {
 

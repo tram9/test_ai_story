@@ -9,18 +9,19 @@ import com.example.themekit.data.apply.WidgetApplier
 import com.example.themekit.data.model.ContentGroup
 import com.example.themekit.data.model.ContentType
 import com.example.themekit.data.model.ResourceDetail
+import com.example.themekit.data.mytheme.MyThemeStore
+import com.example.themekit.data.mytheme.SavedItem
+import com.example.themekit.data.mytheme.SavedKind
 import com.example.themekit.data.repository.ContentRepository
 import com.example.themekit.data.repository.topThemes
 import com.example.themekit.ui.navigation.WidgetSizeRoute
 import com.example.themekit.widget.WidgetPinCallbackReceiver
 import com.example.themekit.widget.WidgetSize
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
 data class WidgetSizeState(
@@ -35,11 +36,11 @@ data class WidgetSizeState(
     val topThemes: ContentGroup? = null,
 )
 
-@HiltViewModel
-class WidgetSizeViewModel @Inject constructor(
+class WidgetSizeViewModel(
     savedStateHandle: SavedStateHandle,
     private val repository: ContentRepository,
     private val applier: WidgetApplier,
+    private val myThemes: MyThemeStore,
 ) : ViewModel() {
 
     private val route = savedStateHandle.toRoute<WidgetSizeRoute>()
@@ -47,6 +48,7 @@ class WidgetSizeViewModel @Inject constructor(
     val state: StateFlow<WidgetSizeState> = _state.asStateFlow()
 
     private var requested = false
+    private var requestedSize = WidgetSize.SMALL
 
     init {
         load()
@@ -54,6 +56,7 @@ class WidgetSizeViewModel @Inject constructor(
             WidgetPinCallbackReceiver.added.collect {
                 if (requested) {
                     requested = false
+                    saveToMyTheme()
                     _state.update { it.copy(added = true) }
                     loadTopThemes()
                 }
@@ -81,6 +84,7 @@ class WidgetSizeViewModel @Inject constructor(
         val detail = _state.value.detail ?: return
         if (_state.value.busy) return
         requested = true
+        requestedSize = size
         _state.update { it.copy(busy = true, addError = null) }
         viewModelScope.launch {
             val failure = when (val result = applier.apply(detail, size)) {
@@ -90,6 +94,20 @@ class WidgetSizeViewModel @Inject constructor(
             }
             _state.update { it.copy(busy = false, addError = failure) }
         }
+    }
+
+    private fun saveToMyTheme() {
+        val detail = _state.value.detail ?: return
+        myThemes.save(
+            SavedItem(
+                kind = SavedKind.WIDGET,
+                key = route.key,
+                title = detail.title,
+                thumbUrl = detail.thumbUrl,
+                widget = detail.widget,
+                widgetSize = requestedSize,
+            ),
+        )
     }
 
     /** Quay lại màn chọn cỡ từ màn thành công. */
