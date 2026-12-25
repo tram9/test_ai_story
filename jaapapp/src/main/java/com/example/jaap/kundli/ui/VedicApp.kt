@@ -1,4 +1,4 @@
-package com.example.test.ui.vedic
+package com.example.jaap.kundli.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -38,7 +38,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.test.ui.VedicDreamScreen
 
 /** Điểm vào: điều hướng đơn giản bằng state giữa Home → Chi tiết / Công cụ thô. */
 @Composable
@@ -49,13 +48,21 @@ fun VedicApp(modifier: Modifier = Modifier) {
         route == "home" -> VedicHome(
             modifier = modifier,
             onOpen = { route = "f:${it.id}" },
-            onOpenRaw = { route = "raw" }
+            onOpenRaw = { route = "raw" },
+            onOpenAstro = { route = "astro" }
         )
         route == "raw" -> {
             BackHandler { route = "home" }
             Column(modifier.fillMaxSize()) {
                 VedicTopBar("Công cụ API (thô)") { route = "home" }
                 VedicDreamScreen()
+            }
+        }
+        route == "astro" -> {
+            BackHandler { route = "home" }
+            Column(modifier.fillMaxSize()) {
+                VedicTopBar("AstrologyAPI (Kundli)") { route = "home" }
+                AstrologyScreen()
             }
         }
         route.startsWith("f:") -> {
@@ -71,7 +78,8 @@ fun VedicApp(modifier: Modifier = Modifier) {
 private fun VedicHome(
     modifier: Modifier = Modifier,
     onOpen: (VedicFeature) -> Unit,
-    onOpenRaw: () -> Unit
+    onOpenRaw: () -> Unit,
+    onOpenAstro: () -> Unit
 ) {
     LazyColumn(
         modifier = modifier
@@ -87,8 +95,9 @@ private fun VedicHome(
             }
         }
         item { SectionHeader("NHÀ PHÁT TRIỂN") }
+        item { RawToolRow(onClick = onOpenRaw) }
         item {
-            RawToolRow(onClick = onOpenRaw)
+            AstroToolRow(onClick = onOpenAstro)
             Spacer(Modifier.height(8.dp))
         }
     }
@@ -148,6 +157,19 @@ private fun RawToolRow(onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text("Công cụ API (thô)", color = VedicColors.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.Medium)
             Text("Gọi mọi endpoint, xem JSON gốc", color = VedicColors.TextSecondary, fontSize = 13.sp)
+        }
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = VedicColors.TextSecondary)
+    }
+}
+
+@Composable
+private fun AstroToolRow(onClick: () -> Unit) {
+    CardRow(onClick) {
+        IconBadge(Icons.Filled.Star)
+        Spacer(Modifier.size(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text("AstrologyAPI (Kundli)", color = VedicColors.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            Text("Test key khôi phục từ APK, gọi json/api.astrologyapi.com", color = VedicColors.TextSecondary, fontSize = 13.sp)
         }
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = VedicColors.TextSecondary)
     }

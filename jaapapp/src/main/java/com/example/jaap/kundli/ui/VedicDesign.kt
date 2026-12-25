@@ -1,4 +1,4 @@
-package com.example.test.ui.vedic
+package com.example.jaap.kundli.ui
 
 import androidx.compose.ui.graphics.Color
 

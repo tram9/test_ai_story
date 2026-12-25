@@ -1,4 +1,4 @@
-package com.example.test.ui.vedic
+package com.example.jaap.kundli.ui
 
 import android.annotation.SuppressLint
 import android.webkit.WebView

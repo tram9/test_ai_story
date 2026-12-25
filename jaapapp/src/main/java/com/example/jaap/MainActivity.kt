@@ -6,7 +6,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.jaap.ui.navigation.JaapNavHost
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.ui.Modifier
+import com.example.jaap.kundliapp.ui.KundliApp
 import com.example.jaap.ui.theme.JaapTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +21,10 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         setContent {
-            JaapTheme { JaapNavHost() }
+            // TẠM: mở thẳng màn Kundli để test. Khôi phục JaapNavHost() khi xong.
+            JaapTheme {
+                KundliApp(modifier = Modifier.fillMaxSize().systemBarsPadding())
+            }
         }
     }
 }

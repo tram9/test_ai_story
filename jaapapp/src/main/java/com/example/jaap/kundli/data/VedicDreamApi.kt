@@ -1,4 +1,4 @@
-package com.example.test.data
+package com.example.jaap.kundli.data
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

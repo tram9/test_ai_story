@@ -1,4 +1,4 @@
-package com.example.test.ui.vedic
+package com.example.jaap.kundli.ui
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome

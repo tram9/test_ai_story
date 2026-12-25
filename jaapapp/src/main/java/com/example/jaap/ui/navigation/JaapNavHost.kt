@@ -1,10 +1,16 @@
 package com.example.jaap.ui.navigation
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.SelfImprovement
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -35,6 +41,8 @@ import com.example.jaap.ui.jaap.MantraDetailScreen
 import com.example.jaap.ui.ringtone.RingtoneListScreen
 import com.example.jaap.ui.ringtone.RingtonePlayerScreen
 import com.example.jaap.ui.theme.AppColors
+import com.example.jaap.kundli.ui.VedicApp
+import com.example.jaap.kundli.ui.VedicColors
 import com.example.jaap.ui.wallpaper.WallpaperDetailScreen
 import com.example.jaap.ui.wallpaper.WallpaperListScreen
 import com.example.jaap.ui.wallpaper.WallpaperSuccessScreen
@@ -43,6 +51,7 @@ private enum class Tab(val route: Any, val label: Int, val icon: ImageVector) {
     JAAP(JaapHomeRoute, R.string.tab_jaap, Icons.Filled.SelfImprovement),
     RINGTONES(RingtonesRoute, R.string.tab_ringtones, Icons.Filled.MusicNote),
     WALLPAPERS(WallpapersRoute, R.string.tab_wallpaper, Icons.Filled.Wallpaper),
+    KUNDLI(KundliRoute, R.string.tab_kundli, Icons.Filled.AutoAwesome),
 }
 
 @Composable
@@ -114,6 +123,7 @@ fun JaapNavHost(navController: NavHostController = rememberNavController()) {
             composable<WallpapersRoute> {
                 WallpaperListScreen(onOpen = { wallpaper, category -> navController.navigate(WallpaperDetailRoute(category, wallpaper.id)) })
             }
+            composable<KundliRoute> { KundliTab() }
             composable<WallpaperDetailRoute> {
                 WallpaperDetailScreen(
                     onBack = navController::popBackStack,
@@ -130,6 +140,12 @@ fun JaapNavHost(navController: NavHostController = rememberNavController()) {
             }
         }
     }
+}
+
+/** Tab Kundli (chiêm tinh Vệ Đà): giữ nguyên giao diện riêng, chỉ chừa thanh trạng thái và bàn phím. */
+@Composable
+private fun KundliTab() {
+    Box(Modifier.fillMaxSize().background(VedicColors.Maroon).statusBarsPadding().imePadding()) { VedicApp() }
 }
 
 private fun NavDestination?.isTab(tab: Tab): Boolean =

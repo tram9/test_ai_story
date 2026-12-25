@@ -56,6 +56,9 @@ dependencies {
     // Ảnh (đọc ảnh trong assets, tự giảm mẫu và cache)
     implementation(libs.coil.compose)
 
+    // Lottie (bánh xe hoàng đạo ở màn chủ Kundli)
+    implementation(libs.lottie.compose)
+
     // DI
     implementation(libs.koin.androidx.compose)
 

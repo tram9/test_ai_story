@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Rung nhẹ mỗi lần chạm chuỗi hạt. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- Wallpaper: đặt hình nền (quyền thường, không hỏi lúc chạy). -->

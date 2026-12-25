@@ -54,6 +54,7 @@
 
     <!-- Wallpaper -->
     <string name="tab_wallpaper" translatable="false">Wallpaper</string>
+    <string name="tab_kundli" translatable="false">Kundli</string>
     <string name="wallpaper_title" translatable="false">Wallpaper</string>
     <string name="wallpaper_favorites" translatable="false">Favorite</string>
     <string name="wallpaper_empty" translatable="false">No wallpapers here yet</string>

@@ -4,10 +4,11 @@ import kotlinx.serialization.Serializable
 
 // Type-safe Navigation routes.
 
-/** Hai tab chính (có thanh điều hướng dưới). */
+/** Các tab chính (có thanh điều hướng dưới). */
 @Serializable data object JaapHomeRoute
 @Serializable data object RingtonesRoute
 @Serializable data object WallpapersRoute
+@Serializable data object KundliRoute
 
 /** Chi tiết một mantra + chọn mục tiêu. */
 @Serializable data class MantraRoute(val id: String)

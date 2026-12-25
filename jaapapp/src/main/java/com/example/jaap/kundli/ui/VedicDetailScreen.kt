@@ -1,4 +1,4 @@
-package com.example.test.ui.vedic
+package com.example.jaap.kundli.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -25,11 +25,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.test.data.CityFieldsState
-import com.example.test.data.PersonFieldsState
-import com.example.test.data.VdResult
-import com.example.test.data.toJson
-import com.example.test.data.vdCall
+import com.example.jaap.kundli.data.CityFieldsState
+import com.example.jaap.kundli.data.PersonFieldsState
+import com.example.jaap.kundli.data.VdResult
+import com.example.jaap.kundli.data.toJson
+import com.example.jaap.kundli.data.vdCall
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
