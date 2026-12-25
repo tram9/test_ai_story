@@ -56,7 +56,6 @@ fun HomeScreen(
     onOpenWidgets: () -> Unit,
     onOpenWallpapers: () -> Unit,
     onOpenMine: () -> Unit,
-    onOpenRingtones: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = koinViewModel(),
 ) {
@@ -87,7 +86,6 @@ fun HomeScreen(
                     Shortcut(R.string.home_diy_icons, R.drawable.home_cat_diy, R.drawable.home_bg_diy, onOpenDiy, item)
                     Shortcut(R.string.home_widgets, R.drawable.home_cat_widgets, R.drawable.home_bg_widgets, onOpenWidgets, item)
                     Shortcut(R.string.home_wallpaper, R.drawable.home_cat_wallpaper, R.drawable.home_bg_wallpaper, onOpenWallpapers, item)
-                    Shortcut(R.string.home_ringtones, R.drawable.home_cat_ringtone, R.drawable.home_bg_wallpaper, onOpenRingtones, item)
                 }
             }
             item(key = "tabs") {

@@ -54,8 +54,6 @@ import com.example.themekit.ui.iconsets.IconSetsScreen
 import com.example.themekit.ui.widgets.WidgetListScreen
 import com.example.themekit.ui.widgets.WidgetSizeScreen
 import com.example.themekit.ui.pager.ThemePagerScreen
-import com.example.themekit.ui.ringtone.RingtoneListScreen
-import com.example.themekit.ui.ringtone.RingtonePlayerScreen
 import com.example.themekit.ui.wallpaper.WallpaperListScreen
 import com.example.themekit.ui.wallpaper.WallpaperScreen
 
@@ -71,11 +69,7 @@ fun ThemeKitNavHost(navController: NavHostController = rememberNavController()) 
     // Ba tab này có thanh đầu riêng theo thiết kế.
     val ownHeader = currentTab == TopLevelTab.ICONS || currentTab == TopLevelTab.WIDGETS ||
         currentTab == TopLevelTab.WALLPAPERS
-    // Màn Ringtone nền đen -> icon thanh hệ thống phải sáng kể cả khi máy ở light mode.
-    val onDark = destination?.hasRoute<RingtonesRoute>() == true ||
-        destination?.hasRoute<RingtonePlayerRoute>() == true
     SystemBarIcons(
-        onDark = onDark,
         onWhite = isHome || ownHeader || destination?.hasRoute<ThemePagerRoute>() == true ||
             destination?.hasRoute<WidgetSizeRoute>() == true ||
             destination?.hasRoute<WallpaperPagerRoute>() == true ||
@@ -120,17 +114,7 @@ fun ThemeKitNavHost(navController: NavHostController = rememberNavController()) 
                     onOpenWidgets = { navController.navigate(WidgetsRoute) },
                     onOpenWallpapers = { navController.navigate(WallpapersRoute) },
                     onOpenMine = { navController.navigate(MineRoute) },
-                    onOpenRingtones = { navController.navigate(RingtonesRoute) },
                 )
-            }
-            composable<RingtonesRoute> {
-                RingtoneListScreen(
-                    onBack = navController::popBackStack,
-                    onOpenRingtone = { navController.navigate(RingtonePlayerRoute(it.id)) },
-                )
-            }
-            composable<RingtonePlayerRoute> {
-                RingtonePlayerScreen(onBack = navController::popBackStack)
             }
             composable<MineRoute> {
                 val saved by koinViewModel<MyThemeViewModel>().themes.collectAsStateWithLifecycle()
@@ -277,14 +261,14 @@ fun ThemeKitNavHost(navController: NavHostController = rememberNavController()) 
  * theo màn đang mở để hai màn trắng chuyển qua nhau không ghi đè lẫn nhau.
  */
 @Composable
-private fun SystemBarIcons(onWhite: Boolean, onDark: Boolean = false) {
+private fun SystemBarIcons(onWhite: Boolean) {
     val view = LocalView.current
     val darkTheme = isSystemInDarkTheme()
     SideEffect {
         val window = (view.context as? Activity)?.window ?: return@SideEffect
         WindowCompat.getInsetsController(window, view).run {
-            isAppearanceLightStatusBars = !onDark && (onWhite || !darkTheme)
-            isAppearanceLightNavigationBars = !onDark && (onWhite || !darkTheme)
+            isAppearanceLightStatusBars = onWhite || !darkTheme
+            isAppearanceLightNavigationBars = onWhite || !darkTheme
         }
     }
 }

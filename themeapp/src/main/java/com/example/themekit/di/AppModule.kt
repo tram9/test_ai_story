@@ -9,9 +9,6 @@ import com.example.themekit.data.apply.WidgetApplier
 import com.example.themekit.data.apps.InstalledAppsProvider
 import com.example.themekit.data.diy.DiyIconFactory
 import com.example.themekit.data.mytheme.MyThemeStore
-import com.example.themekit.data.ringtone.RingtoneApplier
-import com.example.themekit.data.ringtone.RingtonePlayer
-import com.example.themekit.data.ringtone.RingtoneRepository
 import com.example.themekit.data.remote.ContentDataSource
 import com.example.themekit.data.remote.kika.KikaContentDataSource
 import com.example.themekit.data.repository.ContentRepository
@@ -27,8 +24,6 @@ import com.example.themekit.ui.home.HomeViewModel
 import com.example.themekit.ui.iconsets.IconSetsViewModel
 import com.example.themekit.ui.mine.MyThemeViewModel
 import com.example.themekit.ui.pager.ThemePagerViewModel
-import com.example.themekit.ui.ringtone.RingtoneListViewModel
-import com.example.themekit.ui.ringtone.RingtonePlayerViewModel
 import com.example.themekit.ui.wallpaper.WallpaperListViewModel
 import com.example.themekit.ui.wallpaper.WallpaperViewModel
 import com.example.themekit.ui.widgets.WidgetListViewModel
@@ -67,11 +62,6 @@ val appModule = module {
     singleOf(::MyThemeStore)
     singleOf(::IconDraftStore)
 
-    // Ringtone: Player là singleton để danh sách và màn Now playing dùng chung một bộ phát.
-    singleOf(::RingtoneRepository)
-    singleOf(::RingtonePlayer)
-    singleOf(::RingtoneApplier)
-
     viewModelOf(::ApplyThemeViewModel)
     viewModelOf(::BrowseViewModel)
     viewModelOf(::CategoryViewModel)
@@ -81,8 +71,6 @@ val appModule = module {
     viewModelOf(::HomeViewModel)
     viewModelOf(::IconSetsViewModel)
     viewModelOf(::MyThemeViewModel)
-    viewModelOf(::RingtoneListViewModel)
-    viewModelOf(::RingtonePlayerViewModel)
     viewModelOf(::ThemePagerViewModel)
     viewModelOf(::WallpaperListViewModel)
     viewModelOf(::WallpaperViewModel)

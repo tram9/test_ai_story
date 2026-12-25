@@ -45,10 +45,6 @@ import kotlinx.serialization.Serializable
     val startUrl: String = "",
 )
 
-/** Danh sách nhạc chuông và màn Now playing của một bài. */
-@Serializable data object RingtonesRoute
-@Serializable data class RingtonePlayerRoute(val id: String)
-
 /** Chọn cỡ cho một mẫu widget. */
 @Serializable data class WidgetSizeRoute(val key: String)
 

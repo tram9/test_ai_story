@@ -26,3 +26,5 @@ rootProject.name = "test"
 include(":app")
  
 include(":themeapp")
+
+include(":jaapapp")

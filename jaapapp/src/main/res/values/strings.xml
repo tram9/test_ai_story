@@ -1,0 +1,74 @@
+<resources>
+    <string name="app_name" translatable="false">Jaap</string>
+    <string name="back" translatable="false">Back</string>
+    <string name="cancel" translatable="false">Cancel</string>
+
+    <!-- Jaap -->
+    <string name="tab_jaap" translatable="false">Jaap</string>
+    <string name="tab_ringtones" translatable="false">Ringtones</string>
+    <string name="jaap_title" translatable="false">Jaap</string>
+    <string name="jaap_today" translatable="false">Today</string>
+    <string name="jaap_total" translatable="false">Total Jaap</string>
+    <string name="jaap_streak" translatable="false">Day streak</string>
+    <string name="jaap_start" translatable="false">Start Jaap (%1$d)</string>
+    <string name="jaap_choose_target" translatable="false">Choose your target</string>
+    <string name="jaap_custom" translatable="false">Custom</string>
+    <string name="jaap_ok" translatable="false">OK</string>
+    <string name="jaap_edit_target" translatable="false">Edit target</string>
+    <string name="jaap_tagline" translatable="false">One breath. One chant. Be present.</string>
+    <string name="jaap_auto" translatable="false">Auto</string>
+    <string name="jaap_reset" translatable="false">Reset</string>
+    <string name="jaap_tap_hint" translatable="false">Tap the mala to count</string>
+    <string name="jaap_mute" translatable="false">Mute</string>
+    <string name="jaap_unmute" translatable="false">Unmute</string>
+    <string name="jaap_complete" translatable="false">Jaap Complete</string>
+    <string name="jaap_chant_again" translatable="false">Chant again</string>
+    <string name="jaap_remaining" translatable="false">%1$d Jaap remaining</string>
+    <string name="jaap_exit" translatable="false">Exit</string>
+    <string name="jaap_resume" translatable="false">Resume</string>
+
+    <!-- Ringtone -->
+    <string name="ringtones" translatable="false">Ringtones</string>
+    <string name="ringtones_subtitle" translatable="false">Divine sounds for your everyday.</string>
+    <string name="search_ringtones" translatable="false">Search ringtones</string>
+    <string name="ringtone_all" translatable="false">All</string>
+    <string name="editors_pick" translatable="false">EDITOR\'S PICK · %1$d SEC OF STILLNESS</string>
+    <string name="popular_sounds" translatable="false">Popular sounds</string>
+    <string name="now_playing" translatable="false">Now playing</string>
+    <string name="ringtone_artist" translatable="false">Jaap Originals</string>
+    <string name="play" translatable="false">Play</string>
+    <string name="pause" translatable="false">Pause</string>
+    <string name="next" translatable="false">Next</string>
+    <string name="previous" translatable="false">Previous</string>
+    <string name="set_as_ringtone" translatable="false">Set as Ringtone</string>
+    <string name="set_as_ringtone_option" translatable="false">Set as ringtone</string>
+    <string name="set_as_notification" translatable="false">Set notification tone</string>
+    <string name="set_as_contact" translatable="false">Set as contact</string>
+    <string name="ringtone_set_ringtone_ok" translatable="false">Ringtone set!</string>
+    <string name="ringtone_set_notification_ok" translatable="false">Notification tone set!</string>
+    <string name="ringtone_set_contact_ok" translatable="false">Contact ringtone set!</string>
+    <string name="ringtone_set_failed" translatable="false">Could not set the sound. Please try again.</string>
+    <string name="ringtone_need_write_settings" translatable="false">Please allow "Modify system settings" for this app to change your ringtone.</string>
+    <string name="ringtone_need_contacts" translatable="false">Contacts permission is needed to set a ringtone for a contact.</string>
+    <string name="ringtone_need_storage" translatable="false">Storage permission is needed to save the ringtone.</string>
+
+    <!-- Wallpaper -->
+    <string name="tab_wallpaper" translatable="false">Wallpaper</string>
+    <string name="wallpaper_title" translatable="false">Wallpaper</string>
+    <string name="wallpaper_favorites" translatable="false">Favorite</string>
+    <string name="wallpaper_empty" translatable="false">No wallpapers here yet</string>
+    <string name="wallpaper_preview" translatable="false">Preview</string>
+    <string name="wallpaper_close_preview" translatable="false">Close preview</string>
+    <string name="wallpaper_apply" translatable="false">Apply</string>
+    <string name="wallpaper_download" translatable="false">Download</string>
+    <string name="wallpaper_downloading" translatable="false">Downloading...</string>
+    <string name="wallpaper_lock_screen" translatable="false">Lock screen</string>
+    <string name="wallpaper_home_screen" translatable="false">Home screen</string>
+    <string name="wallpaper_both_screens" translatable="false">Lock screen and Home screen</string>
+    <string name="wallpaper_congrats" translatable="false">Congratulations!</string>
+    <string name="wallpaper_congrats_message" translatable="false">Your wallpaper has been set\nsuccessfully.</string>
+    <string name="wallpaper_go_home" translatable="false">Go home</string>
+    <string name="wallpaper_set_failed" translatable="false">Could not set the wallpaper. Please try again.</string>
+    <string name="wallpaper_download_failed" translatable="false">Could not download the image.</string>
+    <string name="wallpaper_need_storage" translatable="false">Storage permission is needed to save the image.</string>
+</resources>
